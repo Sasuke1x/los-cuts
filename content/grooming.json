@@ -1,17 +1,51 @@
 {
- "mobile": [
-  {"name":"Wake Forest Student Special - Mobile","price":"$120","description":"Haircut + Beard Grooming OR Texture/Shear Work. A student-focused mobile appointment at your dorm, apartment, home, or preferred location.","image":"/media/booksy-waves.jpg"},
-  {"name":"Mobile Haircut + Beard OR Texture","price":"$165","description":"A professional mobile haircut plus Beard Grooming OR Texture/Shear Work, precision lineup, and final styling.","image":"/media/booksy-profile.jpg"},
-  {"name":"Los Cuts Elite Mobile Grooming","price":"$200","description":"Haircut + Beard Grooming + Texture/Shear Work + Eyebrows + precision lineup + straight-razor finish + final styling.","image":"/media/booksy-tailored.jpg"},
-  {"name":"Mobile Permanent Wave + Fade","price":"TBD","description":"Permanent wave service with a fade, precision lineup, and final styling. A consultation may be required to assess hair condition.","image":null}
- ],
- "travel":"First 15 miles from the Winston-Salem shop are included; $2 per mile beyond 15 miles.",
- "deposit":"Mobile appointments require a deposit. Shop haircuts remain deposit-free.",
- "groups":[
-  {"name":"Father + Son","description":"One adult and one child, together at the same location.","price":"Custom Quote"},
-  {"name":"Two Adult Mobile Cuts","description":"Two adults at one location. For friends, couples, brothers, roommates, or coworkers.","price":"Custom Quote"},
-  {"name":"Kids / Family Group","description":"Two or more children or family members at one location.","price":"Custom Quote"},
-  {"name":"Group Mobile Grooming — 3+","description":"Grooming for families, friends, teams, bachelor parties, and private gatherings.","price":"Custom Quote"},
-  {"name":"Wedding & Event Grooming","description":"Grooms, groomsmen, wedding parties, photo shoots, corporate events, and private occasions. Arranged around your group, location, and schedule.","price":"Custom Quote"}
- ]
+  "mobile": [
+    {
+      "name": "Wake Forest Student Special - Mobile",
+      "price": "$120",
+      "description": "Haircut + Beard Grooming OR Texture/Shear Work. A student-focused mobile appointment at your dorm, apartment, home, or preferred location.",
+      "image": "/media/booksy-waves.jpg"
+    },
+    {
+      "name": "Mobile Haircut + Beard OR Texture",
+      "price": "$165",
+      "description": "A professional mobile haircut plus Beard Grooming OR Texture/Shear Work, precision lineup, and final styling.",
+      "image": "/media/booksy-profile.jpg"
+    },
+    {
+      "name": "Los Cuts Elite Mobile Grooming",
+      "price": "$200",
+      "description": "Haircut + Beard Grooming + Texture/Shear Work + Eyebrows + precision lineup + straight-razor finish + final styling.",
+      "image": "/media/booksy-tailored.jpg"
+    }
+  ],
+  "travel": "First 15 miles from the Winston-Salem shop are included; $2 per mile beyond 15 miles.",
+  "deposit": "Mobile appointments require a deposit. Shop haircuts remain deposit-free.",
+  "groups": [
+    {
+      "name": "Father + Son",
+      "description": "One adult and one child, together at the same location.",
+      "price": "Custom Quote"
+    },
+    {
+      "name": "Two Adult Mobile Cuts",
+      "description": "Two adults at one location. For friends, couples, brothers, roommates, or coworkers.",
+      "price": "Custom Quote"
+    },
+    {
+      "name": "Kids / Family Group",
+      "description": "Two or more children or family members at one location.",
+      "price": "Custom Quote"
+    },
+    {
+      "name": "Group Mobile Grooming \u2014 3+",
+      "description": "Grooming for families, friends, teams, bachelor parties, and private gatherings.",
+      "price": "Custom Quote"
+    },
+    {
+      "name": "Wedding & Event Grooming",
+      "description": "Grooms, groomsmen, wedding parties, photo shoots, corporate events, and private occasions. Arranged around your group, location, and schedule.",
+      "price": "Custom Quote"
+    }
+  ]
 }

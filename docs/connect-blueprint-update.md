@@ -17,3 +17,7 @@ Source: Los_Cuts_Connect_final_Developer_Blueprint.pdf supplied September 12, 20
 Two 15-second Seedance clips rendered. Speech verification found extra/generated garbled sentences; no additional paid generations were submitted. Native edit removes those passages, retains the greeting, mobile/shop overview, group/event options, and Booksy invitation, and ends on a Connect/phone title card. Final draft: 20.084 seconds, 1080x1920, approximately 10.96 MB, generated voice. Client must review pronunciation and delivery. Hosted draft embedded in local Connect preview only.
 
 Browser QA could not run: Computer Use service failed to start. Typecheck and all three new route HTTP/link checks passed. Physical iPhone/Android and final domain/QR testing remain outstanding.
+
+## Official brand update — September 12
+
+The client-supplied JPEG is used unchanged for the homepage header/footer and Connect identity. Cream, forest green, and muted gold are visually matched to that artwork; no exact brand color specifications were supplied. Mobile Permanent Wave + Fade has been removed at Carlos’s request. The approved hero film and draft introduction remain unchanged.
