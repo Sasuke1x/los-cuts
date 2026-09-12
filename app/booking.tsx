@@ -3,7 +3,7 @@ import {useState} from 'react';
 import {ArrowUpRight,ArrowLeft,Copy,Check,MessageCircle} from 'lucide-react';
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 export const BOOKSY='https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston';
-export const BOOKING_ROUTE='/book';
+export const BOOKING_ROUTE=BOOKSY;
 export const FACEBOOK='https://www.facebook.com/carlos.ontiveros.7771';
 export const INSTAGRAM='https://www.instagram.com/los_cuts90/';
 export const PHONE='13367506291';
