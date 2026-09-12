@@ -1,4 +1,4 @@
-import Experience from './experience';
+import HomeShowcase from './home-showcase';
 import {listWork} from '../db/gallery';
 export const dynamic='force-dynamic';
-export default async function Page(){return <Experience initialWork={await listWork()}/>}
+export default async function Page(){return <HomeShowcase initialWork={await listWork()}/>}
