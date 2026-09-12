@@ -1,0 +1,3 @@
+import {bindings} from '../../../../../db/gallery';
+import {isGalleryEditor} from '../../../../gallery-access';
+export async function GET(_request:Request,{params}:{params:Promise<{id:string}>}){const{id}=await params;if(!/^[a-f0-9-]{36}$/.test(id))return new Response(null,{status:404});const b=bindings();const row=await b.DB.prepare('SELECT visible,mime FROM gallery_work WHERE id=?').bind(id).first();if(!row||(!row.visible&&!await isGalleryEditor()))return new Response(null,{status:404});const object=await b.GALLERY.get('gallery/'+id);if(!object)return new Response(null,{status:404});return new Response(object.body,{headers:{'Content-Type':String(row.mime||'image/jpeg'),'X-Content-Type-Options':'nosniff','Cache-Control':'no-store'}})}

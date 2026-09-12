@@ -1,0 +1,175 @@
+[
+  {
+    "id": "work-01",
+    "src": "/media/gallery/work-01.webp",
+    "title": "Taper & beard detail",
+    "categories": [
+      "Tapers",
+      "Beards & Grooming"
+    ],
+    "visible": true,
+    "featured": true,
+    "position": 1
+  },
+  {
+    "id": "work-02",
+    "src": "/media/gallery/work-02.webp",
+    "title": "Taper from the back",
+    "categories": [
+      "Tapers"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 2
+  },
+  {
+    "id": "work-03",
+    "src": "/media/gallery/work-03.webp",
+    "title": "Beard shape & razor finish",
+    "categories": [
+      "Beards & Grooming"
+    ],
+    "visible": true,
+    "featured": true,
+    "position": 3
+  },
+  {
+    "id": "work-04",
+    "src": "/media/gallery/work-04.webp",
+    "title": "Full beard shaping",
+    "categories": [
+      "Beards & Grooming"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 4
+  },
+  {
+    "id": "work-05",
+    "src": "/media/gallery/work-05.webp",
+    "title": "Beard profile",
+    "categories": [
+      "Beards & Grooming"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 5
+  },
+  {
+    "id": "work-06",
+    "src": "/media/gallery/work-06.webp",
+    "title": "Mullet with a sculpted detail",
+    "categories": [
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 6
+  },
+  {
+    "id": "work-07",
+    "src": "/media/gallery/work-07.webp",
+    "title": "Waves & sharp lineup",
+    "categories": [
+      "Fades"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 7
+  },
+  {
+    "id": "work-08",
+    "src": "/media/gallery/work-08.webp",
+    "title": "Lineup with braids",
+    "categories": [
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 8
+  },
+  {
+    "id": "work-09",
+    "src": "/media/gallery/work-09.webp",
+    "title": "Burst fade & flowing texture",
+    "categories": [
+      "Fades",
+      "Specialty Cuts",
+      "Shear & Texture"
+    ],
+    "visible": true,
+    "featured": true,
+    "position": 9
+  },
+  {
+    "id": "work-10",
+    "src": "/media/gallery/work-10.webp",
+    "title": "Precision lineup",
+    "categories": [
+      "Tapers"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 10
+  },
+  {
+    "id": "work-11",
+    "src": "/media/gallery/work-11.webp",
+    "title": "Soft texture & temple taper",
+    "categories": [
+      "Tapers",
+      "Shear & Texture"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 11
+  },
+  {
+    "id": "work-12",
+    "src": "/media/gallery/work-12.webp",
+    "title": "Burst fade & beard",
+    "categories": [
+      "Fades",
+      "Specialty Cuts",
+      "Beards & Grooming"
+    ],
+    "visible": true,
+    "featured": true,
+    "position": 12
+  },
+  {
+    "id": "work-13",
+    "src": "/media/gallery/work-13.webp",
+    "title": "Curls & taper",
+    "categories": [
+      "Tapers",
+      "Shear & Texture"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 13
+  },
+  {
+    "id": "work-14",
+    "src": "/media/gallery/work-14.webp",
+    "title": "Textured cut & beard",
+    "categories": [
+      "Shear & Texture",
+      "Beards & Grooming"
+    ],
+    "visible": true,
+    "featured": true,
+    "position": 14
+  },
+  {
+    "id": "work-15",
+    "src": "/media/gallery/work-15.webp",
+    "title": "Locs & temple taper",
+    "categories": [
+      "Tapers"
+    ],
+    "visible": true,
+    "featured": true,
+    "position": 15
+  }
+]

@@ -1,0 +1,2 @@
+import {sqliteTable,text,integer} from 'drizzle-orm/sqlite-core';
+export const galleryWork=sqliteTable('gallery_work',{id:text('id').primaryKey(),src:text('src').notNull(),title:text('title').notNull(),categories:text('categories').notNull(),visible:integer('visible').notNull().default(1),featured:integer('featured').notNull().default(0),position:integer('position').notNull().default(1000),createdAt:text('created_at').notNull(),mime:text('mime')});

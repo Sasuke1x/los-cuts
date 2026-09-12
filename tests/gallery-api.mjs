@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const origin='http://localhost:3000';
+const authorized={Cookie:'__sites_local_auth=1',Origin:origin};
+const get=async(path,headers={})=>fetch(origin+path,{headers});
+assert.equal((await get('/api/gallery/manage')).status,403);
+assert.equal((await fetch(origin+'/api/gallery/manage',{method:'PATCH',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}'})).status,403);
+const initial=await (await get('/api/gallery')).json();assert.equal(initial.items.length,15);
+assert.equal((await get('/api/gallery/manage',authorized)).status,200);
+assert.equal((await fetch(origin+'/api/gallery/manage',{method:'PATCH',headers:{...authorized,Origin:'https://wrong.example','Content-Type':'application/json'},body:'{}'})).status,403);
+const photo=await readFile('public/media/gallery/work-01.webp');
+function form(bytes,type='image/webp',categories=['Tapers']){const f=new FormData();f.append('photo',new Blob([bytes],{type}),'test.webp');f.append('details',JSON.stringify({title:'LOCAL TEST — remove after verification',categories,visible:false,featured:true}));return f}
+assert.equal((await fetch(origin+'/api/gallery/manage',{method:'POST',headers:authorized,body:form('not an image')})).status,415);
+assert.equal((await fetch(origin+'/api/gallery/manage',{method:'POST',headers:authorized,body:form(photo,'image/webp',['Invalid category'])})).status,400);
+const upload=await fetch(origin+'/api/gallery/manage',{method:'POST',headers:authorized,body:form(photo)});assert.equal(upload.status,201,await upload.clone().text());const{id}=await upload.json();
+assert.equal((await get('/api/gallery/media/'+id)).status,404);
+assert.equal((await get('/api/gallery/media/'+id,authorized)).status,200);
+const patch=async(data)=>fetch(origin+'/api/gallery/manage',{method:'PATCH',headers:{...authorized,'Content-Type':'application/json'},body:JSON.stringify(data)});
+const item={id,title:'LOCAL TEST — verification',categories:['Tapers','Beards & Grooming'],visible:true,featured:true};assert.equal((await patch(item)).status,200);
+let publicItems=(await (await get('/api/gallery')).json()).items;assert(publicItems.some(p=>p.id===id&&p.categories.length===2&&p.featured));assert.equal((await get('/api/gallery/media/'+id)).status,200);
+assert.equal((await patch({...item,visible:false})).status,200);publicItems=(await (await get('/api/gallery')).json()).items;assert(!publicItems.some(p=>p.id===id));
+const original=initial.items[0];assert.equal((await patch({...original,title:'LOCAL TEST — seed override'})).status,200);assert((await (await get('/api/gallery')).json()).items.some(p=>p.id===original.id&&p.title==='LOCAL TEST — seed override'));assert.equal((await patch(original)).status,200);
+console.log('PASS: anonymous denial, origin protection, image validation, categories, R2 upload, private hidden images, persistent edits, publish/hide, seed overrides.');
