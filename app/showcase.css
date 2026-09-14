@@ -7,3 +7,5 @@
 .lc-menu-panel nav{margin:0 0 24px;flex-shrink:0}.lc-menu-panel nav a{min-height:52px;padding:14px 4px;gap:16px;line-height:1.4}.lc-menu-panel nav a svg{flex-shrink:0}
 .lc-menu-panel>.gold-button{display:flex;align-items:center;justify-content:center;gap:14px;min-height:50px;flex-shrink:0;padding:14px 16px;border-radius:5px;border:1px solid #e8cb7e;background:linear-gradient(115deg,#f4d988,#d0a345);color:#10150e;font-size:14px;font-weight:600;letter-spacing:.7px}
 .lc-menu-panel>[data-slot="sheet-close"]{top:16px;right:16px;min-width:44px;min-height:44px}.lc-menu-panel a:focus-visible{outline:2px solid #f4d988;outline-offset:4px}
+
+.lc-about-photo{aspect-ratio:auto;height:auto;object-fit:contain}

@@ -171,5 +171,417 @@
     "visible": true,
     "featured": true,
     "position": 15
+  },
+  {
+    "id": "client-img_0339",
+    "src": "/media/gallery/client-img_0339.webp",
+    "title": "Swept-back texture & fade",
+    "categories": [
+      "Fades",
+      "Shear & Texture"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 16
+  },
+  {
+    "id": "client-img_0391",
+    "src": "/media/gallery/client-img_0391.webp",
+    "title": "Hairline & beard detail",
+    "categories": [
+      "Beards & Grooming",
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 17
+  },
+  {
+    "id": "client-img_0392",
+    "src": "/media/gallery/client-img_0392.webp",
+    "title": "Precision lineup & beard",
+    "categories": [
+      "Beards & Grooming",
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 18
+  },
+  {
+    "id": "client-img_0394",
+    "src": "/media/gallery/client-img_0394.webp",
+    "title": "Short cut & beard finish",
+    "categories": [
+      "Beards & Grooming"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 19
+  },
+  {
+    "id": "client-img_0884",
+    "src": "/media/gallery/client-img_0884.webp",
+    "title": "Gray beard profile",
+    "categories": [
+      "Beards & Grooming"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 20
+  },
+  {
+    "id": "client-img_0885",
+    "src": "/media/gallery/client-img_0885.webp",
+    "title": "Full beard shaping",
+    "categories": [
+      "Beards & Grooming"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 21
+  },
+  {
+    "id": "client-img_0886",
+    "src": "/media/gallery/client-img_0886.webp",
+    "title": "Beard finish from the front",
+    "categories": [
+      "Beards & Grooming"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 22
+  },
+  {
+    "id": "client-img_1122",
+    "src": "/media/gallery/client-img_1122.webp",
+    "title": "Curly top & taper",
+    "categories": [
+      "Kids Cuts",
+      "Tapers",
+      "Shear & Texture"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 23
+  },
+  {
+    "id": "client-img_2188",
+    "src": "/media/gallery/client-img_2188.webp",
+    "title": "Squared hairline detail",
+    "categories": [
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 24
+  },
+  {
+    "id": "client-img_2190",
+    "src": "/media/gallery/client-img_2190.webp",
+    "title": "Taper & hairline finish",
+    "categories": [
+      "Tapers"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 25
+  },
+  {
+    "id": "client-img_2367",
+    "src": "/media/gallery/client-img_2367.webp",
+    "title": "Sculpted mullet detail",
+    "categories": [
+      "Specialty Cuts",
+      "Shear & Texture"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 26
+  },
+  {
+    "id": "client-img_2427",
+    "src": "/media/gallery/client-img_2427.webp",
+    "title": "Waves & sharp lineup",
+    "categories": [
+      "Fades"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 27
+  },
+  {
+    "id": "client-img_2428",
+    "src": "/media/gallery/client-img_2428.webp",
+    "title": "Waves from the front",
+    "categories": [
+      "Fades"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 28
+  },
+  {
+    "id": "client-img_2429",
+    "src": "/media/gallery/client-img_2429.webp",
+    "title": "Close-cut waves",
+    "categories": [
+      "Fades"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 29
+  },
+  {
+    "id": "client-img_2500",
+    "src": "/media/gallery/client-img_2500.webp",
+    "title": "Braids & hairline detail",
+    "categories": [
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 30
+  },
+  {
+    "id": "client-img_3335",
+    "src": "/media/gallery/client-img_3335.webp",
+    "title": "Waves & razor lineup",
+    "categories": [
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 31
+  },
+  {
+    "id": "client-img_4241",
+    "src": "/media/gallery/client-img_4241.webp",
+    "title": "Burst fade & flowing texture",
+    "categories": [
+      "Specialty Cuts",
+      "Fades",
+      "Shear & Texture"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 32
+  },
+  {
+    "id": "client-img_4242",
+    "src": "/media/gallery/client-img_4242.webp",
+    "title": "Textured mullet profile",
+    "categories": [
+      "Specialty Cuts",
+      "Shear & Texture"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 33
+  },
+  {
+    "id": "client-img_4653",
+    "src": "/media/gallery/client-img_4653.webp",
+    "title": "Precision hairline",
+    "categories": [
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 34
+  },
+  {
+    "id": "client-img_4654",
+    "src": "/media/gallery/client-img_4654.webp",
+    "title": "Short texture & lineup",
+    "categories": [
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 35
+  },
+  {
+    "id": "client-img_4655",
+    "src": "/media/gallery/client-img_4655.webp",
+    "title": "Tapered sides & hairline",
+    "categories": [
+      "Tapers"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 36
+  },
+  {
+    "id": "client-img_5345",
+    "src": "/media/gallery/client-img_5345.webp",
+    "title": "Textured fringe & beard",
+    "categories": [
+      "Shear & Texture",
+      "Beards & Grooming"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 37
+  },
+  {
+    "id": "client-img_6787",
+    "src": "/media/gallery/client-img_6787.webp",
+    "title": "Kids cut with part design",
+    "categories": [
+      "Kids Cuts",
+      "Specialty Cuts",
+      "Fades"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 38
+  },
+  {
+    "id": "client-img_6788",
+    "src": "/media/gallery/client-img_6788.webp",
+    "title": "Part design from above",
+    "categories": [
+      "Kids Cuts",
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 39
+  },
+  {
+    "id": "client-img_7807",
+    "src": "/media/gallery/client-img_7807.webp",
+    "title": "Temple taper & beard",
+    "categories": [
+      "Tapers",
+      "Beards & Grooming"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 40
+  },
+  {
+    "id": "client-img_7856",
+    "src": "/media/gallery/client-img_7856.webp",
+    "title": "Braids & clean edges",
+    "categories": [
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 41
+  },
+  {
+    "id": "client-img_7860",
+    "src": "/media/gallery/client-img_7860.webp",
+    "title": "Braids & beard detail",
+    "categories": [
+      "Specialty Cuts",
+      "Beards & Grooming"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 42
+  },
+  {
+    "id": "client-img_8998",
+    "src": "/media/gallery/client-img_8998.webp",
+    "title": "Locs & fresh lineup",
+    "categories": [
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 43
+  },
+  {
+    "id": "client-img_8999",
+    "src": "/media/gallery/client-img_8999.webp",
+    "title": "Locs & temple detail",
+    "categories": [
+      "Tapers",
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 44
+  },
+  {
+    "id": "client-img_9002",
+    "src": "/media/gallery/client-img_9002.webp",
+    "title": "Locs from the side",
+    "categories": [
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 45
+  },
+  {
+    "id": "client-img_9008",
+    "src": "/media/gallery/client-img_9008.webp",
+    "title": "Gray beard & clean shave",
+    "categories": [
+      "Beards & Grooming"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 46
+  },
+  {
+    "id": "client-img_9009",
+    "src": "/media/gallery/client-img_9009.webp",
+    "title": "Beard profile & finish",
+    "categories": [
+      "Beards & Grooming"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 47
+  },
+  {
+    "id": "client-img_9010",
+    "src": "/media/gallery/client-img_9010.webp",
+    "title": "Full beard side detail",
+    "categories": [
+      "Beards & Grooming"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 48
+  },
+  {
+    "id": "client-img_9166",
+    "src": "/media/gallery/client-img_9166.webp",
+    "title": "Locs & hairline finish",
+    "categories": [
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 49
+  },
+  {
+    "id": "client-img_9167",
+    "src": "/media/gallery/client-img_9167.webp",
+    "title": "Detailed lineup with locs",
+    "categories": [
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 50
+  },
+  {
+    "id": "client-img_9168",
+    "src": "/media/gallery/client-img_9168.webp",
+    "title": "Fresh edges & locs",
+    "categories": [
+      "Specialty Cuts"
+    ],
+    "visible": true,
+    "featured": false,
+    "position": 51
   }
 ]
