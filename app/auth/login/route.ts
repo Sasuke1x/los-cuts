@@ -29,7 +29,7 @@ export async function POST(request: Request) {
   } catch {
     return new Response(null, { status: 400 });
   }
-  if (typeof body.password !== 'string' || body.password.length > 1024)
+  if (!body || typeof body.password !== 'string' || body.password.length > 1024)
     return new Response(null, { status: 400 });
   const salt = randomBytes(16);
   const [a, b] = (await Promise.all([
