@@ -142,35 +142,12 @@ export default function HomeShowcase({ initialWork }: { initialWork: Work[] }) {
           </p>
         </div>
       </section>
-      <section className="lc-featured">
-        <div className="lc-page-heading">
-          <h2>FEATURED WORK</h2>
-          <p>REAL CLIENTS. REAL RESULTS.</p>
-        </div>
-        <div>
-          {photos.slice(0, 3).map((p) => (
-            <a key={p.id} href="/gallery">
-              <img src={p.src} alt={p.title} loading="lazy" />
-            </a>
-          ))}
-        </div>
-      </section>
-      <div ref={galleryThreshold} className="lc-gallery-threshold">
-        {!galleryOpen && (
-          <button
-            onClick={() => setGalleryOpen(true)}
-            aria-controls="gallery"
-            aria-expanded={false}
-          >
-            Keep scrolling to explore <span aria-hidden="true">↓</span>
-          </button>
-        )}
-      </div>
-      {galleryOpen && (
-        <div className="lc-gallery-reveal">
-          <Gallery initialWork={initialWork} embedded />
-        </div>
-      )}
+      <Gallery initialWork={initialWork} embedded expanded={galleryOpen} />
+      <div
+        ref={galleryThreshold}
+        className="lc-gallery-edge"
+        aria-hidden="true"
+      />
       <noscript>
         <a className="outline-button" href="/gallery">
           Explore the gallery

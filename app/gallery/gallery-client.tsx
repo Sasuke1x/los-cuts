@@ -22,9 +22,11 @@ import { BOOKSY } from '../booking';
 export default function Gallery({
   initialWork,
   embedded = false,
+  expanded = true,
 }: {
   initialWork: Work[];
   embedded?: boolean;
+  expanded?: boolean;
 }) {
   const [work, setWork] = useState<Work[]>(initialWork),
     [category, setCategory] = useState('All Work'),
@@ -50,9 +52,13 @@ export default function Gallery({
       categories: ['Fades', 'Shear & Texture'],
     },
   ].filter((p) => category === 'All Work' || p.categories.includes(category));
-  const filtered = work.filter(
-    (p) => category === 'All Work' || p.categories.includes(category),
-  );
+  const featured = work.filter((p) => p.featured).slice(0, 3);
+  const ordered = embedded
+    ? [...featured, ...work.filter((p) => !featured.some((f) => f.id === p.id))]
+    : work;
+  const filtered = (
+    embedded && !expanded ? ordered.slice(0, 3) : ordered
+  ).filter((p) => category === 'All Work' || p.categories.includes(category));
   function step(delta: number) {
     if (!selected) return;
     const i = filtered.findIndex((p) => p.id === selected.id);
@@ -62,12 +68,12 @@ export default function Gallery({
   const Heading = embedded ? 'h2' : 'h1';
   return (
     <Container
-      className="work-page"
+      className={embedded ? 'work-page lc-home-portfolio' : 'work-page'}
       id={embedded ? 'gallery' : undefined}
       aria-label="Haircut gallery"
     >
       <div className="lc-page-heading">
-        <Heading>GALLERY</Heading>
+        <Heading>{embedded ? 'FEATURED WORK' : 'GALLERY'}</Heading>
         <p>REAL CLIENTS. REAL RESULTS.</p>
       </div>
       <Tabs
@@ -77,26 +83,34 @@ export default function Gallery({
           setSelected(null);
         }}
       >
-        <div className="work-tab-scroll">
-          <TabsList aria-label="Haircut categories">
-            {categories.map((c) => (
-              <TabsTrigger value={c} key={c}>
-                {c}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </div>
+        {!embedded && (
+          <div className="work-tab-scroll">
+            <TabsList aria-label="Haircut categories">
+              {categories.map((c) => (
+                <TabsTrigger value={c} key={c}>
+                  {c}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </div>
+        )}
         {categories.map((c) => (
           <TabsContent value={c} key={c}>
-            <div className="work-category-note">
-              <p>{categoryNotes[c]}</p>
-              <span>{filtered.length} photos</span>
-            </div>
+            {!embedded && (
+              <div className="work-category-note">
+                <p>{categoryNotes[c]}</p>
+                <span>{filtered.length} photos</span>
+              </div>
+            )}
             {filtered.length ? (
               <div className="work-grid">
                 {filtered.map((p, i) => (
                   <button
-                    className="work-tile"
+                    className={
+                      embedded && i >= 3
+                        ? 'work-tile lc-unfold-photo'
+                        : 'work-tile'
+                    }
                     key={p.id}
                     onClick={() => setSelected(p)}
                     aria-label={`View ${p.title}`}
@@ -134,7 +148,7 @@ export default function Gallery({
           </TabsContent>
         ))}
       </Tabs>
-      {clips.length > 0 && (
+      {!embedded && clips.length > 0 && (
         <section className="client-clips">
           <p className="kicker">THE DETAILS IN MOTION</p>
           <h2>A closer look.</h2>
@@ -156,13 +170,15 @@ export default function Gallery({
           </div>
         </section>
       )}
-      <footer className="work-footer">
-        <h2>Your next cut starts here.</h2>
-        <a className="gold-button" href={BOOKSY}>
-          Book on Booksy <ArrowUpRight size={17} />
-        </a>
-        <a href="/connect">Connect with Carlos</a>
-      </footer>
+      {(!embedded || expanded) && (
+        <footer className="work-footer">
+          <h2>Your next cut starts here.</h2>
+          <a className="gold-button" href={BOOKSY}>
+            Book on Booksy <ArrowUpRight size={17} />
+          </a>
+          <a href="/connect">Connect with Carlos</a>
+        </footer>
+      )}
       <Dialog
         open={!!selected}
         onOpenChange={(v) => {
