@@ -1,0 +1,8 @@
+node_modules
+.git
+.next
+.data
+.env*
+.wrangler
+dist
+docs/sites-archive

@@ -1,11 +1,89 @@
-import {env} from 'cloudflare:workers';
+import 'server-only';
+import { DatabaseSync } from 'node:sqlite';
+import { mkdirSync } from 'node:fs';
+import path from 'node:path';
 import seed from '../content/gallery.json';
-import type {Work} from '../content/gallery-types';
-type Bindings={DB:D1Database;GALLERY:R2Bucket;GALLERY_EDITOR_EMAILS?:string};
-export function bindings(){return env as unknown as Bindings}
-export async function listWork(includeHidden=false):Promise<Work[]>{
- const {results}=await bindings().DB.prepare('SELECT id,src,title,categories,visible,featured,position FROM gallery_work ORDER BY position,created_at DESC').all();
- const items=new Map<string,Work>(seed.map(p=>[p.id,p]));
- for(const row of results){items.set(String(row.id),{id:String(row.id),src:String(row.src),title:String(row.title),categories:JSON.parse(String(row.categories)),visible:!!row.visible,featured:!!row.featured,position:Number(row.position)});}
- return [...items.values()].filter(p=>includeHidden||p.visible).sort((a,b)=>a.position-b.position);
+import type { Work } from '../content/gallery-types';
+let connection: DatabaseSync | undefined;
+export function dataDirectory() {
+  return (
+    process.env.DATA_DIR ||
+    process.env.RAILWAY_VOLUME_MOUNT_PATH ||
+    path.join(process.cwd(), '.data')
+  );
+}
+export function database() {
+  if (connection) return connection;
+  const dir = dataDirectory();
+  mkdirSync(path.join(dir, 'uploads'), { recursive: true });
+  const db = new DatabaseSync(path.join(dir, 'gallery.sqlite'));
+  db.exec(
+    `PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS gallery_work(id TEXT PRIMARY KEY,src TEXT NOT NULL,title TEXT NOT NULL,categories TEXT NOT NULL,visible INTEGER NOT NULL,featured INTEGER NOT NULL,position INTEGER NOT NULL,mime TEXT); CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,expires INTEGER NOT NULL,version TEXT NOT NULL); CREATE TABLE IF NOT EXISTS login_attempts(at INTEGER NOT NULL);`,
+  );
+  const insert = db.prepare(
+    'INSERT OR IGNORE INTO gallery_work VALUES (?,?,?,?,?,?,?,NULL)',
+  );
+  db.exec('BEGIN');
+  try {
+    for (const p of seed)
+      insert.run(
+        p.id,
+        p.src,
+        p.title,
+        JSON.stringify(p.categories),
+        Number(p.visible),
+        Number(p.featured),
+        p.position,
+      );
+    db.exec('COMMIT');
+  } catch (e) {
+    db.exec('ROLLBACK');
+    throw e;
+  }
+  connection = db;
+  return db;
+}
+export async function listWork(includeHidden = false): Promise<Work[]> {
+  return database()
+    .prepare(
+      `SELECT * FROM gallery_work ${includeHidden ? '' : 'WHERE visible=1'} ORDER BY position,id`,
+    )
+    .all()
+    .map((p) => ({
+      id: String(p.id),
+      src: String(p.src),
+      title: String(p.title),
+      categories: JSON.parse(String(p.categories)),
+      visible: !!p.visible,
+      featured: !!p.featured,
+      position: Number(p.position),
+    }));
+}
+export function saveWork(p: Work, mime: string | null = null) {
+  database()
+    .prepare(
+      'INSERT INTO gallery_work VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET title=excluded.title,categories=excluded.categories,visible=excluded.visible,featured=excluded.featured,position=excluded.position',
+    )
+    .run(
+      p.id,
+      p.src,
+      p.title,
+      JSON.stringify(p.categories),
+      Number(p.visible),
+      Number(p.featured),
+      p.position,
+      mime,
+    );
+}
+export function reorder(ids: string[]) {
+  const db = database(),
+    stmt = db.prepare('UPDATE gallery_work SET position=? WHERE id=?');
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    ids.forEach((id, i) => stmt.run(i + 1, id));
+    db.exec('COMMIT');
+  } catch (e) {
+    db.exec('ROLLBACK');
+    throw e;
+  }
 }
