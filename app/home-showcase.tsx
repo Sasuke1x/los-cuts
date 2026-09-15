@@ -82,10 +82,11 @@ export default function HomeShowcase({ initialWork }: { initialWork: Work[] }) {
             WHEREVER YOU ARE.
           </p>
           <h1>
-            MORE THAN
-            <br />A HAIRCUT.
+            BRINGING
             <br />
-            <em>IT’S A LIFESTYLE.</em>
+            THE BEST
+            <br />
+            <em>OUT OF YOU.</em>
           </h1>
           <p className="lc-location">
             SHOP · MOBILE BARBER

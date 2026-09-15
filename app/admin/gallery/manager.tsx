@@ -1,4 +1,5 @@
 'use client';
+import SiteMediaManager from './site-media-manager';
 import { useEffect, useState } from 'react';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -113,6 +114,7 @@ export default function Manager() {
         </div>
         <a href="/gallery">View public gallery ↗</a>
       </header>
+      <SiteMediaManager />
       <div className="manager-toolbar">
         <p>
           Add photos, choose one or more categories, select favorites for the
@@ -135,7 +137,7 @@ export default function Manager() {
                 <small>{item.categories.join(' · ')}</small>
                 <em>
                   {item.visible ? 'Visible' : 'Hidden'}
-                  {item.featured ? ' · Homepage favorite' : ''}
+                  {item.featured ? ' · Homepage slideshow' : ''}
                 </em>
               </span>
             </button>
@@ -227,7 +229,7 @@ export default function Manager() {
                 checked={draft.featured}
                 onCheckedChange={(featured) => setDraft({ ...draft, featured })}
               />
-              Use in homepage rotation
+              Homepage slideshow & featured work
             </label>
             <p className="manager-error" role="alert">
               {formError}

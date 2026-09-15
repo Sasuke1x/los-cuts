@@ -23,3 +23,7 @@ Use Node 24+. `npm ci`, set a local `GALLERY_ADMIN_PASSWORD`, then `npm run dev`
 The old Sites hosting configuration is archived in `docs/sites-archive/`; it is not used by Railway. The existing Sites deployment is unchanged. Any photos uploaded or metadata edited in the old manager after the repository snapshot must be exported before domain cutover.
 
 No passwords or credentials belong in Git. Configure the variables in `.env.example` through Railway.
+
+## Website media
+
+The gallery manager also includes “Website photos & video” controls for the events/packages image, welcome video, and welcome cover image. Photos accept JPG/PNG/WebP up to 10 MB; videos accept MP4/WebM up to 100 MB. Use an H.264/AAC MP4 for broad phone compatibility. Uploads and slot assignments live on the persistent volume. Replacements take effect on a page refresh; older upload files are retained on disk but no longer served by their prior slot URL. The homepage slideshow still uses visible featured gallery photos, labeled “Homepage slideshow & featured work”.
