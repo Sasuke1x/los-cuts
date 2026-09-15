@@ -15,3 +15,5 @@
 @media(max-width:360px){.connect-hub{padding-inline:16px}.hub-action{gap:10px;padding:16px 12px}.hub-action strong{font-size:13px}.hub-film-caption{left:16px;right:16px;bottom:16px}.hub-film-caption strong{font-size:27px}.hub-film-caption small{font-size:11px}}
 
 .hub-save.hub-save-featured{width:100%;min-height:48px;margin:18px 0 0;padding:12px 18px;border:1px solid #b69a5b55;border-radius:8px;background:transparent;color:#d3be8f;font-size:14px;font-weight:500;text-align:center;line-height:1.5}.hub-save-featured:hover{filter:brightness(1.06)}
+
+.hub-reviews{margin:24px 0 0;padding:0 0 24px;border-bottom:1px solid #af965633}.hub-reviews>a{display:block;border:1px solid #ad91584d;border-radius:8px;overflow:hidden}.hub-reviews img{display:block;width:100%;height:auto}.hub-reviews figcaption{color:#b8b2a3;font-size:12px;line-height:1.7;text-align:center;margin-top:12px}.hub-reviews figcaption a{display:block;color:#d3be8f;min-height:32px;padding:6px}

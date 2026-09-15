@@ -116,6 +116,32 @@ export default function Connect({ media }: { media: SiteMedia }) {
           Instagram not opening? Find @los_cuts90 in the Instagram app.
         </p>
       </section>
+      <figure className="hub-reviews">
+        <a
+          href="/media/client-reviews-collage.jpg"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open Carlos’s client review collage at full size"
+        >
+          <img
+            src="/media/client-reviews-collage.jpg"
+            alt="Collage of client reviews praising Carlos’s cuts, professionalism, and service"
+            width={1206}
+            height={467}
+            loading="lazy"
+          />
+        </a>
+        <figcaption>
+          Words from the people in the chair.{' '}
+          <a
+            href="/media/client-reviews-collage.jpg"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View full size ↗
+          </a>
+        </figcaption>
+      </figure>
       <section className="hub-contact">
         <h2>CONTACT LOS CUTS</h2>
         <a className="hub-number" href={`tel:+${PHONE}`}>

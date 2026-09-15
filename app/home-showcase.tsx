@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import Gallery from './gallery/gallery-client';
 import './gallery/gallery.css';
+import { useGalleryWork } from './use-gallery-work';
 import { BOOKSY } from './booking';
 import { type Work } from '../content/gallery-types';
 export default function HomeShowcase({ initialWork }: { initialWork: Work[] }) {
@@ -32,7 +33,8 @@ export default function HomeShowcase({ initialWork }: { initialWork: Work[] }) {
     window.addEventListener('scroll', revealOnScroll, { passive: true });
     return () => window.removeEventListener('scroll', revealOnScroll);
   }, [galleryOpen]);
-  const photos = initialWork.filter((p) => p.featured);
+  const work = useGalleryWork(initialWork);
+  const photos = work.filter((p) => p.featured);
   const [index, setIndex] = useState(0),
     [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -56,7 +58,7 @@ export default function HomeShowcase({ initialWork }: { initialWork: Work[] }) {
               key={p.id}
               src={p.src}
               alt={p.title}
-              className={index === i ? 'active' : ''}
+              className={index % photos.length === i ? 'active' : ''}
               loading={i === 0 ? 'eager' : 'lazy'}
             />
           ))}

@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useGalleryWork } from '../use-gallery-work';
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -28,17 +29,9 @@ export default function Gallery({
   embedded?: boolean;
   expanded?: boolean;
 }) {
-  const [work, setWork] = useState<Work[]>(initialWork),
-    [category, setCategory] = useState('All Work'),
+  const work = useGalleryWork(initialWork);
+  const [category, setCategory] = useState('All Work'),
     [selected, setSelected] = useState<Work | null>(null);
-  useEffect(() => {
-    fetch('/api/gallery')
-      .then((r) => (r.ok ? (r.json() as Promise<{ items: Work[] }>) : null))
-      .then((d) => {
-        if (d?.items) setWork(d.items);
-      })
-      .catch(() => {});
-  }, []);
   const clips = [
     { id: 1, title: 'Texture and movement', categories: ['Shear & Texture'] },
     {
