@@ -229,7 +229,7 @@ export default function Manager() {
                 checked={draft.featured}
                 onCheckedChange={(featured) => setDraft({ ...draft, featured })}
               />
-              Homepage slideshow & featured work
+              Homepage slideshow
             </label>
             <p className="manager-error" role="alert">
               {formError}

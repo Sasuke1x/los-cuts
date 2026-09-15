@@ -50,7 +50,7 @@ export default function SiteMediaManager() {
       <h2 id="website-media-heading">Website photos & video</h2>
       <p>
         The large homepage slideshow uses your visible photos marked “Homepage
-        slideshow & featured work” below. Use Move up / Move down to choose
+        slideshow” below. Use Move up / Move down to choose
         their order.
       </p>
       <div className="manager-media-cards">

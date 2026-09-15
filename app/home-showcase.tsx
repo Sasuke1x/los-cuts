@@ -137,9 +137,9 @@ export default function HomeShowcase({ initialWork }: { initialWork: Work[] }) {
             ))}
           </div>
           <p className="lc-signature">
-            Bringing the best
+            More than a haircut.
             <br />
-            out of you.
+            It’s a lifestyle.
           </p>
         </div>
       </section>

@@ -52,13 +52,9 @@ export default function Gallery({
       categories: ['Fades', 'Shear & Texture'],
     },
   ].filter((p) => category === 'All Work' || p.categories.includes(category));
-  const featured = work.filter((p) => p.featured).slice(0, 3);
-  const ordered = embedded
-    ? [...featured, ...work.filter((p) => !featured.some((f) => f.id === p.id))]
-    : work;
-  const filtered = (
-    embedded && !expanded ? ordered.slice(0, 3) : ordered
-  ).filter((p) => category === 'All Work' || p.categories.includes(category));
+  const filtered = (embedded && !expanded ? work.slice(0, 3) : work).filter(
+    (p) => category === 'All Work' || p.categories.includes(category),
+  );
   function step(delta: number) {
     if (!selected) return;
     const i = filtered.findIndex((p) => p.id === selected.id);
