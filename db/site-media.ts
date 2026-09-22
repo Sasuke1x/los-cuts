@@ -22,7 +22,7 @@ export function siteMedia(): SiteMedia {
   for (const row of mediaDatabase().prepare('SELECT * FROM site_media').all()) {
     if (String(row.slot) in result)
       result[row.slot as MediaSlot] = {
-        src: '/api/site-media/' + row.id,
+        src: row.id ? '/api/site-media/' + row.id : '',
         alt: String(row.alt),
       };
   }

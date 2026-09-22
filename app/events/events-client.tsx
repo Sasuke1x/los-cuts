@@ -23,9 +23,9 @@ export default function Events({ media }: { media: SiteMedia }) {
           for your people, all in one place.
         </p>
       </header>
-      <div className="event-destination-image">
+      {media.events.src && <div className="event-destination-image">
         <img src={media.events.src} alt={media.events.alt} />
-      </div>
+      </div>}
       <p className="package-location-note">
         Packages are quoted personally. Final pricing is negotiable with Carlos
         depending on location, group size, and services.

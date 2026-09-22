@@ -88,3 +88,20 @@ export async function POST(request: Request) {
     );
   }
 }
+
+// Persist an empty override so removing the photo does not restore the default.
+export async function DELETE(request: Request) {
+  if (!(await isGalleryEditor()) || !sameOrigin(request))
+    return new Response(null, { status: 403 });
+  try {
+    const { slot } = await request.json();
+    if (slot !== 'events')
+      return Response.json({ error: 'Choose the events photo.' }, { status: 400 });
+    mediaDatabase().prepare(
+      "INSERT INTO site_media(slot,id,mime,alt) VALUES (?, '', '', ?) ON CONFLICT(slot) DO UPDATE SET id='',mime='',alt=excluded.alt",
+    ).run(slot, mediaSlots.events.alt);
+    return Response.json({ ok: true, media: siteMedia() });
+  } catch {
+    return Response.json({ error: 'Could not remove the photo. Please try again.' }, { status: 400 });
+  }
+}

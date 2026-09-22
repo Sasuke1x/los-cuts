@@ -42,6 +42,25 @@ export default function SiteMediaManager() {
       setBusy(null);
     }
   }
+  async function removeEventsPhoto() {
+    setBusy('events');
+    setNotice('');
+    try {
+      const response = await fetch('/api/site-media/manage', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slot: 'events' }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw Error(result.error || 'Could not remove the photo.');
+      setMedia(result.media);
+      setNotice('Events & packages photo removed. Upload a photo here whenever you want to add one back.');
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Could not remove the photo.');
+    } finally {
+      setBusy(null);
+    }
+  }
   return (
     <section
       className="manager-site-media"
@@ -57,7 +76,7 @@ export default function SiteMediaManager() {
         {(Object.keys(mediaSlots) as MediaSlot[]).map((slot) => (
           <article key={slot}>
             <h3>{mediaSlots[slot].label}</h3>
-            {media &&
+            {media && media[slot].src &&
               (mediaSlots[slot].kind === 'video' ? (
                 <video
                   key={media[slot].src}
@@ -69,6 +88,12 @@ export default function SiteMediaManager() {
               ) : (
                 <img src={media[slot].src} alt={media[slot].alt} />
               ))}
+            {media && !media[slot].src && <p>No photo is displayed on the events page.</p>}
+            {slot === 'events' && media?.events.src && (
+              <button type="button" disabled={!!busy} onClick={removeEventsPhoto}>
+                Remove events photo
+              </button>
+            )}
             <form onSubmit={(e) => upload(e, slot)}>
               <label>
                 Replace {mediaSlots[slot].kind}

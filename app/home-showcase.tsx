@@ -37,6 +37,8 @@ export default function HomeShowcase({ initialWork }: { initialWork: Work[] }) {
   const photos = work.filter((p) => p.featured);
   const [index, setIndex] = useState(0),
     [paused, setPaused] = useState(false);
+  const slideshowOrder = photos.map((photo) => photo.id).join(',');
+  useEffect(() => { setIndex(0); }, [slideshowOrder]);
   useEffect(() => {
     if (
       paused ||
