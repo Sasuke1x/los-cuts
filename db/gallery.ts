@@ -18,10 +18,10 @@ export function database() {
   mkdirSync(path.join(dir, 'uploads'), { recursive: true });
   const db = new DatabaseSync(path.join(dir, 'gallery.sqlite'));
   db.exec(
-    `PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS gallery_work(id TEXT PRIMARY KEY,src TEXT NOT NULL,title TEXT NOT NULL,categories TEXT NOT NULL,visible INTEGER NOT NULL,featured INTEGER NOT NULL,position INTEGER NOT NULL,mime TEXT); CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,expires INTEGER NOT NULL,version TEXT NOT NULL); CREATE TABLE IF NOT EXISTS login_attempts(at INTEGER NOT NULL);`,
+    `PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS deleted_gallery_work(id TEXT PRIMARY KEY); CREATE TABLE IF NOT EXISTS gallery_work(id TEXT PRIMARY KEY,src TEXT NOT NULL,title TEXT NOT NULL,categories TEXT NOT NULL,visible INTEGER NOT NULL,featured INTEGER NOT NULL,position INTEGER NOT NULL,mime TEXT); CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,expires INTEGER NOT NULL,version TEXT NOT NULL); CREATE TABLE IF NOT EXISTS login_attempts(at INTEGER NOT NULL);`,
   );
   const insert = db.prepare(
-    'INSERT OR IGNORE INTO gallery_work VALUES (?,?,?,?,?,?,?,NULL)',
+    'INSERT OR IGNORE INTO gallery_work SELECT ?,?,?,?,?,?,?,NULL WHERE NOT EXISTS (SELECT 1 FROM deleted_gallery_work WHERE id=?)',
   );
   db.exec('BEGIN');
   try {
@@ -34,6 +34,7 @@ export function database() {
         Number(p.visible),
         Number(p.featured),
         p.position,
+        p.id,
       );
     db.exec('COMMIT');
   } catch (e) {
@@ -85,5 +86,18 @@ export function reorder(ids: string[]) {
   } catch (e) {
     db.exec('ROLLBACK');
     throw e;
+  }
+}
+
+export function deleteWork(id: string) {
+  const db = database();
+  db.exec('BEGIN');
+  try {
+    db.prepare('INSERT OR IGNORE INTO deleted_gallery_work(id) VALUES (?)').run(id);
+    db.prepare('DELETE FROM gallery_work WHERE id=?').run(id);
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
   }
 }

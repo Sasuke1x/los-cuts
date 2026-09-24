@@ -83,6 +83,26 @@ export default function Manager() {
       setBusy(false);
     }
   }
+  async function remove(item: Work) {
+    if (!window.confirm(`Delete “${item.title}”? This removes it from the gallery and homepage. This cannot be undone.`)) return;
+    setBusy(true);
+    try {
+      const response = await fetch('/api/gallery/manage', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: item.id }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw Error(result.error || 'Could not delete the photo.');
+      setItems((current) => current.filter((photo) => photo.id !== item.id));
+      setOpen(false);
+      setNotice('Photo deleted from the gallery and homepage.');
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Could not delete the photo.');
+    } finally {
+      setBusy(false);
+    }
+  }
   async function move(id: string, delta: number) {
     const next = [...items],
       from = next.findIndex((p) => p.id === id),
@@ -157,6 +177,9 @@ export default function Manager() {
                 ↓ Move down
               </button>
             </div>
+            <button className="manager-delete" disabled={busy} onClick={() => remove(item)} aria-label={`Delete ${item.title}`}>
+              Delete photo
+            </button>
           </article>
         ))}
       </div>

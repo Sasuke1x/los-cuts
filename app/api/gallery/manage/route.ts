@@ -2,6 +2,7 @@ import { writeFile, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import {
   listWork,
+  deleteWork,
   saveWork,
   reorder,
   dataDirectory,
@@ -152,5 +153,27 @@ export async function PUT(request: Request) {
       { error: 'Could not save photo order.' },
       { status: 400 },
     );
+  }
+}
+
+export async function DELETE(request: Request) {
+  if (!(await isGalleryEditor()) || !sameOrigin(request))
+    return Response.json({ error: 'Not authorized.' }, { status: 403 });
+  try {
+    const { id } = await request.json();
+    if (typeof id !== 'string' || !id)
+      return Response.json({ error: 'Choose a photo.' }, { status: 400 });
+    const existing = (await listWork(true)).find((photo) => photo.id === id);
+    if (!existing)
+      return Response.json({ error: 'Photo not found. Reload the gallery.' }, { status: 404 });
+    deleteWork(id);
+    if (/^[a-f0-9-]{36}$/.test(id) && existing.src === '/api/gallery/media/' + id) {
+      await unlink(path.join(dataDirectory(), 'uploads', id)).catch((error) => {
+        if (error.code !== 'ENOENT') console.error('Could not clean up deleted gallery upload', error.code);
+      });
+    }
+    return Response.json({ ok: true });
+  } catch {
+    return Response.json({ error: 'Could not delete the photo. Please try again.' }, { status: 400 });
   }
 }

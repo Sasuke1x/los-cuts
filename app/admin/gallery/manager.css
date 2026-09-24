@@ -185,3 +185,12 @@
 
 .manager-site-media{padding:24px 0 36px;margin-bottom:28px;border-bottom:1px solid var(--border)}
 .manager-site-media h2{font-size:32px;margin-bottom:14px}.manager-site-media>p{color:#c3bbaa;line-height:1.6;margin:12px 0 24px}.manager-media-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.manager-media-cards article{background:#141414;border:1px solid var(--border);border-radius:8px;padding:18px;min-width:0}.manager-media-cards h3{font-size:23px;margin-bottom:16px}.manager-media-cards img,.manager-media-cards video{width:100%;height:180px;object-fit:contain;background:#050a08}.manager-media-cards label{display:block;font-size:14px;margin:16px 0 8px}.manager-media-cards input{display:block;max-width:100%;width:100%;margin-top:8px;padding:9px;background:#202020;border:1px solid #806c3e;color:#f2ebdc;font-size:16px}.manager-media-cards small{color:#b5afa1}.manager-media-cards button{margin-top:18px;width:100%}@media(max-width:800px){.manager-media-cards{grid-template-columns:1fr}}
+
+.manager-grid > article > .manager-delete {
+  width: 100%;
+  padding: 12px;
+  border-top: 1px solid #54403c;
+  color: #ffb4a8;
+  text-align: center;
+}
+.manager-delete:disabled { opacity: .45; }
