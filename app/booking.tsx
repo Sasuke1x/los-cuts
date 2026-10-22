@@ -6,7 +6,7 @@ export const BOOKSY='https://booksy.com/en-us/465807_los-the-shave-cave-barber-l
 export const BOOKING_ROUTE=BOOKSY;
 export const YOUTUBE='https://www.youtube.com/@loscuts90';
 export const TIKTOK='https://www.tiktok.com/@loscuts90';
-export const INSTAGRAM='https://www.instagram.com/los_cuts90/';
+export const INSTAGRAM='https://www.instagram.com/loscuts90/';
 export const PHONE='13367506291';
 export const services=[{name:'Mobile haircut',detail:'Clean fades, precise tapers, and a cut tailored to you.'},{name:'Haircut & beard',detail:'A fresh cut with careful beard shaping and finishing detail.'},{name:'VIP grooming',detail:'A personal grooming experience, with time for the finer details.'},{name:'Lineup & cleanup',detail:'Sharp edges. A clean hairline. A considered finishing touch.'},{name:'Children & families',detail:'A comfortable visit in familiar surroundings.'},{name:'Seniors & private care',detail:'Respectful, personal grooming brought to your space.'}];
 export function Booking({service,open,onOpenChange}:{service:string;open:boolean;onOpenChange:(v:boolean)=>void}){return <Dialog open={open} onOpenChange={onOpenChange}><DialogContent className="event-dialog">{open&&<EventForm key={service} occasion={service}/>}</DialogContent></Dialog>}

@@ -113,7 +113,7 @@ export default function Connect({ media }: { media: SiteMedia }) {
           ))}
         </div>
         <p className="hub-instagram-help">
-          Instagram not opening? Find @los_cuts90 in the Instagram app.
+          Instagram not opening? Find @loscuts90 in the Instagram app.
         </p>
       </section>
       <figure className="hub-reviews">

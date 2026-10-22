@@ -31,7 +31,7 @@ export default function Products() {
         <p className="product-package">Coming as a package and individually.</p>
         <div className="product-follow">
           <p>Be here for the reveal.</p>
-          <a className="gold-button" href="https://www.instagram.com/los_cuts90/" target="_blank" rel="noopener noreferrer">Follow Los Cuts <ArrowUpRight size={18} /></a>
+          <a className="gold-button" href="https://www.instagram.com/loscuts90/" target="_blank" rel="noopener noreferrer">Follow Los Cuts <ArrowUpRight size={18} /></a>
           <a className="product-tiktok" href="https://www.tiktok.com/@loscuts90" target="_blank" rel="noopener noreferrer">Follow along on TikTok <ArrowUpRight size={15} /></a>
         </div>
       </section>
