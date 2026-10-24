@@ -19,3 +19,5 @@
 .product-follow .gold-button{display:flex;align-items:center;justify-content:center;gap:16px;min-height:52px}
 .product-tiktok{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#ccc0a2;margin-top:20px;min-height:44px}
 @media(max-width:600px){.product-brand{padding-top:30px}.product-reveal{padding:190px 20px 38px}.product-glimpse{height:290px;background-size:100% 100%,100% 100%,auto 820px;background-position:center,center,75% top}.product-details{margin:0 22px;padding:32px 0 44px}.product-eyebrow{font-size:9px;letter-spacing:1.8px}}
+
+.product-launch-art{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}.product-teaser{max-width:720px}.product-details{border-top:0}

@@ -3,7 +3,8 @@ import type { SiteMedia } from '../../content/site-media';
 import { useState } from 'react';
 import {
   ArrowUpRight,
-  ArrowLeft,
+  Images,
+  Sparkles,
   Plus,
   MessageCircle,
   Phone,
@@ -21,79 +22,18 @@ export default function Connect({ media }: { media: SiteMedia }) {
   const [playing, setPlaying] = useState(false);
   return (
     <main className="connect-hub">
-      <div className="lc-page-heading">
-        <h1>CONNECT</h1>
-        <p>LET’S LINK UP.</p>
-      </div>
-      <section
-        className={`hub-film ${playing ? 'is-playing' : ''}`}
-        aria-label="Meet Los Cuts"
-      >
-        {playing ? (
-          <video
-            controls
-            autoPlay
-            playsInline
-            preload="metadata"
-            src={media.welcome.src}
-            poster={media.cover.src}
-          />
-        ) : (
-          <button
-            onClick={() => setPlaying(true)}
-            aria-label="Play Carlos’s introduction"
-          >
-            <img src={media.cover.src} alt={media.cover.alt} />
-            <span className="hub-play">
-              <Play size={22} fill="currentColor" />
-            </span>
-            <span className="hub-film-caption">
-              <small>MEET THE MAN BEHIND THE CUT</small>
-              <strong>Carlos. Call me Los.</strong>
-              <span>Meet Los</span>
-            </span>
-          </button>
-        )}
-      </section>
-      <nav className="hub-actions" aria-label="Choose your Los Cuts service">
-        <a className="hub-action hub-primary" href={BOOKSY} data-cta="booksy">
-          <Scissors size={24} />
-          <span>
-            <strong>BOOK YOUR CUT</strong>
-            <small>Book on Booksy</small>
-          </span>
-          <ArrowUpRight size={19} />
-        </a>
-        <a className="hub-action" href="/mobile" data-cta="mobile">
-          <Armchair size={24} />
-          <span>
-            <strong>MOBILE BARBER</strong>
-            <small>Chair, tools & lighting brought to you</small>
-          </span>
-          <ArrowUpRight size={19} />
-        </a>
-        <a className="hub-action" href="/events" data-cta="events">
-          <Users size={24} />
-          <span>
-            <strong>WEDDINGS · GROUPS · EVENTS</strong>
-            <small>View Packages</small>
-          </span>
-          <ArrowUpRight size={19} />
-        </a>
-      </nav>
-      <a
-        className="hub-save hub-save-featured"
-        href="/carlos-ontiveros.vcf"
-        download
-        data-cta="save-contact"
-      >
-        <Plus size={21} /> Save Carlos’s contact
-      </a>
-      <a className="hub-gallery-link" href="/gallery">
-        See Carlos’s work <ArrowUpRight size={16} />
+      <header className="hub-profile">
+        <img src="/media/carlos-about.webp" alt="Carlos, your barber at Los Cuts" width={104} height={104} />
+        <p className="hub-eyebrow">LOS CUTS · MOBILE & SHOP BARBER</p>
+        <h1>Carlos. Call me Los.</h1>
+        <p>Bringing the best out of you.</p>
+        <span>Winston-Salem & the Triad</span>
+      </header>
+      <a className="hub-action hub-primary" href={BOOKSY} data-cta="booksy">
+        <Scissors size={24} /><span><strong>Book your cut</strong><small>Find your next appointment on Booksy</small></span><ArrowUpRight size={20} />
       </a>
       <section className="hub-social">
-        <h2>FOLLOW LOS CUTS</h2>
+        <h2>FOLLOW ALONG</h2>
         <div>
           {[
             { name: 'YouTube', href: YOUTUBE, icon: 'youtube' },
@@ -142,8 +82,48 @@ export default function Connect({ media }: { media: SiteMedia }) {
           </a>
         </figcaption>
       </figure>
+      <nav className="hub-actions" aria-label="Explore Los Cuts">
+        <h2>YOUR NEXT STOP</h2>
+        {[
+          {href:'/gallery', title:'See the work', detail:'Fresh cuts. Real clients.', Icon:Images},
+          {href:'/mobile', title:'The barber, brought to you', detail:'Chair, tools & lighting included', Icon:Armchair},
+          {href:'/events', title:'Weddings, groups & events', detail:'Grooming for your occasion', Icon:Users},
+          {href:'/Capbello', title:'CAPOBELLO™', detail:'Something new. Coming soon.', Icon:Sparkles},
+        ].map(({href,title,detail,Icon}) => <a className="hub-action" href={href} key={href}><Icon size={23}/><span><strong>{title}</strong><small>{detail}</small></span><ArrowUpRight size={19}/></a>)}
+      </nav>
+      <a className="hub-save" href="/carlos-ontiveros.vcf" download data-cta="save-contact"><Plus size={19}/> Save Carlos’s contact</a>
+      <section
+        className={`hub-film ${playing ? 'is-playing' : ''}`}
+        aria-label="Meet Los Cuts"
+      >
+        {playing ? (
+          <video
+            controls
+            autoPlay
+            playsInline
+            preload="metadata"
+            src={media.welcome.src}
+            poster={media.cover.src}
+          />
+        ) : (
+          <button
+            onClick={() => setPlaying(true)}
+            aria-label="Play Carlos’s introduction"
+          >
+            <img src={media.cover.src} alt={media.cover.alt} />
+            <span className="hub-play">
+              <Play size={22} fill="currentColor" />
+            </span>
+            <span className="hub-film-caption">
+              <small>MEET THE MAN BEHIND THE CUT</small>
+              <strong>Carlos. Call me Los.</strong>
+              <span>Meet Los</span>
+            </span>
+          </button>
+        )}
+      </section>
       <section className="hub-contact">
-        <h2>CONTACT LOS CUTS</h2>
+        <h2>LET’S TALK</h2>
         <a className="hub-number" href={`tel:+${PHONE}`}>
           336-750-6291
         </a>
