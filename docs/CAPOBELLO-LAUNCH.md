@@ -64,3 +64,22 @@ Before launch, visually test mobile and desktop, all category filters, header me
 - Existing US shipping: Standard **$8** (free **$70+**, 3–5 business days); Express **$15** (1–2 business days). Confirm with Los and enter measured kit weight/package dimensions before testing checkout.
 - Shopify Payments showed **Complete setup**; owner payment onboarding, notification/tracking checks and a test order with component deductions remain required. No real purchase was placed.
 - Activation flags must stay off until their corresponding handoff checks pass. Browser validation above supplements the earlier local build/config checks; no new local build or automated-test run was possible because CLI DNS and ZIP-download access are blocked.
+
+## Website handoff scope — November 20, 2026
+
+The owner clarified that Carlos will finish Shopify payments, shipping and the remaining store operations. Website publication is independent of those tasks. The earlier operational checklist remains Carlos’s launch checklist; it is not a requirement for completing the Los Cuts website connection.
+
+- Published the component-linked $34.99 kit (`15492043604102`) to the Shopify Online Store. Its real product page is reachable and accurately shows **Sold out** at zero calculated stock. No inventory quantities, payment details or shipping rates were changed.
+- The Los Cuts purchase link points to `https://capobello.myshopify.com/products/capobello-3-piece-styling-kit#MainContent`. `CAPOBELLO_CHECKOUT_ENABLED=true` enables this outbound link; it does not assert that Carlos’s payment/shipping onboarding or a paid test order has passed. Shopify controls stock, cart, checkout and order handling.
+- The separate hosted email signup and welcome-email draft are prepared; the email activation flag remains off pending signup/delivery testing. This does not block publishing the product pages.
+- Railway should deploy `capobello-shopify-handoff` with the staged Shopify URLs and purchase-link flag. Verify `/items`, the Shopify destination, `/products` → `/items`, and `/Capbello` → `/capobello` after deployment.
+
+### Carlos: finish before accepting orders
+
+1. Complete **Settings → Payments → Complete setup**, including payouts/verification.
+2. Review **Shipping and delivery / Markets** and approve or change shipping rates and coverage. Current rates are $8 standard (free at $70+) and $15 express; these have not been approved or changed by us. Enter accurate packed weight and package dimensions.
+3. Enter the actual styling-comb stock, confirm the named EL CAPO powder is the correct stock source, and resolve the duplicate untitled powder listing. Confirm in-person sales deduct from the same inventory. The kit automatically follows component availability.
+4. Review taxes, returns/privacy policies, order confirmations, fulfillment and tracking. Place a test order when the store is ready.
+5. Supply actual kit/product photography when available.
+
+The Los Cuts website needs no Shopify Admin token. Once Carlos completes setup and inventory, the connected Shopify product page can accept orders without changing the Los Cuts website code.
