@@ -22,3 +22,7 @@
 @media(prefers-reduced-motion:reduce){.lc-unfold-photo{animation:none}}
 
 @media(min-width:901px) and (max-width:1100px){.lc-desktop-nav{gap:12px;font-size:12px}}
+
+/* Keep the expanded shop navigation from crowding the wordmark. */
+@media(max-width:1199px){.lc-desktop-nav{display:none}.lc-menu{display:flex}}
+@media(min-width:1200px){.lc-desktop-nav{gap:13px;font-size:12px}}

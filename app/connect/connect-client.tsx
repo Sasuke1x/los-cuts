@@ -88,7 +88,7 @@ export default function Connect({ media }: { media: SiteMedia }) {
           {href:'/gallery', title:'See the work', detail:'Fresh cuts. Real clients.', Icon:Images},
           {href:'/mobile', title:'The barber, brought to you', detail:'Chair, tools & lighting included', Icon:Armchair},
           {href:'/events', title:'Weddings, groups & events', detail:'Grooming for your occasion', Icon:Users},
-          {href:'/Capbello', title:'CAPOBELLO™', detail:'Something new. Coming soon.', Icon:Sparkles},
+          {href:'/capobello', title:'CAPOBELLO™', detail:'Something new. Coming soon.', Icon:Sparkles},
         ].map(({href,title,detail,Icon}) => <a className="hub-action" href={href} key={href}><Icon size={23}/><span><strong>{title}</strong><small>{detail}</small></span><ArrowUpRight size={19}/></a>)}
       </nav>
       <a className="hub-save" href="/carlos-ontiveros.vcf" download data-cta="save-contact"><Plus size={19}/> Save Carlos’s contact</a>
