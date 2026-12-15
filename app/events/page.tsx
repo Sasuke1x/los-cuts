@@ -1,6 +1,9 @@
-import Events from './events-client';
-import { siteMedia } from '../../db/site-media';
+import PublishedPage from '../cms-page';
+import { pageMetadata } from '../../lib/cms-metadata';
 export const dynamic = 'force-dynamic';
+export function generateMetadata() {
+  return pageMetadata('events');
+}
 export default function Page() {
-  return <Events media={siteMedia()} />;
+  return <PublishedPage id="events" />;
 }
