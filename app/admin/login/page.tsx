@@ -7,8 +7,8 @@ export default function Login() {
     [busy, setBusy] = useState(false);
   return (
     <main className="manager-access">
-      <h1>Your work. Your gallery.</h1>
-      <p>Enter your gallery password to manage photos.</p>
+      <h1>Your website. Your way.</h1>
+      <p>Sign in to edit pages, photos, and search appearance.</p>
       <form
         onSubmit={async (e) => {
           e.preventDefault();
@@ -20,7 +20,7 @@ export default function Login() {
               body: JSON.stringify({ password }),
             });
             if (r.ok) {
-              location.href = '/admin/gallery';
+              location.href = '/admin';
               return;
             }
             setMessage(
@@ -36,7 +36,7 @@ export default function Login() {
         }}
       >
         <label>
-          Gallery password
+          Website password
           <input
             type="password"
             required

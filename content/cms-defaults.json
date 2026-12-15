@@ -1,0 +1,1075 @@
+[
+  {
+    "id": "home",
+    "name": "Home",
+    "slug": "/",
+    "seo": {
+      "title": "Home | LOS CUTS",
+      "description": "Premium grooming. Wherever you are. Book Carlos in Winston-Salem and the Triad.",
+      "image": {
+        "src": "/og.png",
+        "alt": "LOS CUTS — Mobile & Shop Barber"
+      },
+      "noindex": false
+    },
+    "sections": [
+      {
+        "id": "hero",
+        "type": "home-hero",
+        "label": "Homepage introduction",
+        "visible": true,
+        "fields": {
+          "eyebrow": "PREMIUM GROOMING.\nWHEREVER YOU ARE.",
+          "heading": "BRINGING\nTHE BEST\nOUT OF YOU.",
+          "location": "SHOP · MOBILE BARBER\nWINSTON-SALEM & BEYOND.",
+          "button": "BOOK YOUR CUT",
+          "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston",
+          "shortcuts": [
+            {
+              "title": "SHOP",
+              "href": "/services",
+              "detail": "Winston-Salem, NC"
+            },
+            {
+              "title": "MOBILE",
+              "href": "/mobile",
+              "detail": "I come to you"
+            },
+            {
+              "title": "EVENTS",
+              "href": "/events",
+              "detail": "Weddings, groups & more"
+            }
+          ],
+          "values": [
+            {
+              "title": "PRECISION"
+            },
+            {
+              "title": "EXCELLENCE"
+            },
+            {
+              "title": "CONFIDENCE"
+            }
+          ],
+          "signature": "More than a haircut.\nIt’s a lifestyle."
+        }
+      },
+      {
+        "id": "gallery",
+        "type": "gallery",
+        "label": "Featured work",
+        "visible": true,
+        "fields": {
+          "heading": "FEATURED WORK",
+          "subtitle": "REAL CLIENTS. REAL RESULTS.",
+          "footer": "Your next cut starts here.",
+          "button": "Book on Booksy",
+          "clipsHeading": "A closer look.",
+          "clips": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "about",
+    "name": "About Los",
+    "slug": "/about",
+    "seo": {
+      "title": "About Los | LOS CUTS",
+      "description": "Meet Carlos Ontiveros. Precision, personal care, and shop and mobile grooming in Winston-Salem.",
+      "image": {
+        "src": "/og.png",
+        "alt": "LOS CUTS — Mobile & Shop Barber"
+      },
+      "noindex": false
+    },
+    "sections": [
+      {
+        "id": "introduction",
+        "type": "intro",
+        "label": "About Los",
+        "visible": true,
+        "fields": {
+          "heading": "ABOUT LOS",
+          "subtitle": "PASSION. EXPERIENCE. COMMUNITY.",
+          "image": {
+            "src": "/media/carlos-about.webp",
+            "alt": "Carlos Ontiveros at work in the barbershop"
+          },
+          "body": "I’m Carlos — call me Los. I’m a barber dedicated to precision, quality, and making every client look and feel their best. Whether in the shop or on the go, my goal is to bring professional grooming and a personal experience to every cut.",
+          "values": [
+            {
+              "title": "Precision in every detail"
+            },
+            {
+              "title": "Personal care for every client"
+            },
+            {
+              "title": "In-shop & mobile services"
+            },
+            {
+              "title": "Winston-Salem & beyond"
+            }
+          ],
+          "button": "BOOK YOUR CUT",
+          "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston",
+          "signature": "More than a haircut.\nIt’s a lifestyle.",
+          "links": [
+            {
+              "title": "Meet Los · Watch the introduction",
+              "href": "/connect",
+              "detail": ""
+            },
+            {
+              "title": "Client reviews & more about Los",
+              "href": "/explore#reviews",
+              "detail": ""
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "services",
+    "name": "Services",
+    "slug": "/services",
+    "seo": {
+      "title": "Services | LOS CUTS",
+      "description": "Quality cuts tailored to you. Explore shop and mobile barber services with Carlos.",
+      "image": {
+        "src": "/og.png",
+        "alt": "LOS CUTS — Mobile & Shop Barber"
+      },
+      "noindex": false
+    },
+    "sections": [
+      {
+        "id": "heading",
+        "type": "text",
+        "label": "Page heading",
+        "visible": true,
+        "fields": {
+          "heading": "SERVICES",
+          "subtitle": "QUALITY CUTS. TAILORED TO YOU.",
+          "body": "",
+          "button": "",
+          "href": ""
+        }
+      },
+      {
+        "id": "services",
+        "type": "services",
+        "label": "Service menu",
+        "visible": true,
+        "fields": {
+          "shopLabel": "IN SHOP",
+          "mobileLabel": "MOBILE",
+          "shop": [
+            {
+              "name": "Haircuts & Fades",
+              "detail": "View price on Booksy",
+              "image": {
+                "src": "/media/gallery/work-01.webp",
+                "alt": "Haircuts & Fades"
+              },
+              "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston"
+            },
+            {
+              "name": "Beards & Grooming",
+              "detail": "View price on Booksy",
+              "image": {
+                "src": "/media/gallery/work-03.webp",
+                "alt": "Beards & Grooming"
+              },
+              "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston"
+            },
+            {
+              "name": "Shear Work / Texture",
+              "detail": "View price on Booksy",
+              "image": {
+                "src": "/media/gallery/work-09.webp",
+                "alt": "Shear Work / Texture"
+              },
+              "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston"
+            },
+            {
+              "name": "Lineups & Finishing",
+              "detail": "View price on Booksy",
+              "image": {
+                "src": "/media/gallery/work-10.webp",
+                "alt": "Lineups & Finishing"
+              },
+              "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston"
+            },
+            {
+              "name": "Kids Cuts",
+              "detail": "View price on Booksy",
+              "image": {
+                "src": "",
+                "alt": "Kids Cuts"
+              },
+              "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston"
+            },
+            {
+              "name": "Specialty Cuts",
+              "detail": "View price on Booksy",
+              "image": {
+                "src": "/media/gallery/work-12.webp",
+                "alt": "Specialty Cuts"
+              },
+              "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston"
+            }
+          ],
+          "mobile": [
+            {
+              "name": "Wake Forest Student Special - Mobile",
+              "detail": "$120",
+              "image": {
+                "src": "/media/booksy-waves.jpg",
+                "alt": "Wake Forest Student Special - Mobile"
+              },
+              "href": "/mobile"
+            },
+            {
+              "name": "Mobile Haircut + Beard OR Texture",
+              "detail": "$165",
+              "image": {
+                "src": "/media/booksy-profile.jpg",
+                "alt": "Mobile Haircut + Beard OR Texture"
+              },
+              "href": "/mobile"
+            },
+            {
+              "name": "Los Cuts Elite Mobile Grooming",
+              "detail": "$200",
+              "image": {
+                "src": "/media/booksy-tailored.jpg",
+                "alt": "Los Cuts Elite Mobile Grooming"
+              },
+              "href": "/mobile"
+            }
+          ],
+          "note": "Chair, lighting, cordless tools, and supplies brought to you. No outlet needed.",
+          "button": "VIEW FULL PRICING",
+          "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston",
+          "banner": {
+            "src": "/media/gallery/client-clip-3.jpg",
+            "alt": "Detail of Carlos’s haircut work"
+          },
+          "bannerText": "PREMIUM GROOMING.\nPERSONAL CARE."
+        }
+      }
+    ]
+  },
+  {
+    "id": "mobile",
+    "name": "Mobile barber",
+    "slug": "/mobile",
+    "seo": {
+      "title": "Mobile barber | LOS CUTS",
+      "description": "Mobile grooming in Winston-Salem and the Triad. Explore Los Cuts mobile packages, travel details, and book with Carlos.",
+      "image": {
+        "src": "/og.png",
+        "alt": "LOS CUTS — Mobile & Shop Barber"
+      },
+      "noindex": false
+    },
+    "sections": [
+      {
+        "id": "hero",
+        "type": "mobile-hero",
+        "label": "Mobile introduction",
+        "visible": true,
+        "fields": {
+          "heading": "MOBILE BARBER",
+          "subtitle": "I COME TO YOU.",
+          "image": {
+            "src": "/media/lifestyle-home.jpg",
+            "alt": "A comfortable home setting for a mobile visit"
+          },
+          "locations": [
+            {
+              "title": "Homes & apartments"
+            },
+            {
+              "title": "Offices & corporate"
+            },
+            {
+              "title": "Weddings & events"
+            },
+            {
+              "title": "On-site grooming"
+            }
+          ],
+          "button": "REQUEST MOBILE SERVICE",
+          "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston",
+          "promise": "SAME PREMIUM EXPERIENCE.\nDIFFERENT LOCATION."
+        }
+      },
+      {
+        "id": "setup",
+        "type": "setup",
+        "label": "Mobile setup",
+        "visible": true,
+        "fields": {
+          "eyebrow": "THE BARBER EXPERIENCE, AT YOUR PLACE",
+          "heading": "You provide the space.\nCarlos brings the rest.",
+          "subtitle": "",
+          "body": "Carlos comes directly to you with a portable barber chair, professional lighting, cordless clippers, tools, and everything needed for your haircut.",
+          "cards": [
+            {
+              "title": "A complete setup",
+              "body": "Your own barber experience, with the chair, lighting, and supplies included."
+            },
+            {
+              "title": "No outlet needed",
+              "body": "Cordless equipment means there’s no need for access to an electrical outlet."
+            },
+            {
+              "title": "Inside or outside",
+              "body": "Your home, apartment, garage, porch, backyard, or another suitable space."
+            }
+          ],
+          "signature": "Same personal care. Wherever you are."
+        }
+      },
+      {
+        "id": "packages",
+        "type": "prices",
+        "label": "Mobile packages",
+        "visible": true,
+        "fields": {
+          "items": [
+            {
+              "name": "Wake Forest Student Special - Mobile",
+              "price": "$120",
+              "description": "Haircut + Beard Grooming OR Texture/Shear Work. A student-focused mobile appointment at your dorm, apartment, home, or preferred location.",
+              "image": {
+                "src": "/media/booksy-waves.jpg",
+                "alt": "Wake Forest Student Special - Mobile"
+              }
+            },
+            {
+              "name": "Mobile Haircut + Beard OR Texture",
+              "price": "$165",
+              "description": "A professional mobile haircut plus Beard Grooming OR Texture/Shear Work, precision lineup, and final styling.",
+              "image": {
+                "src": "/media/booksy-profile.jpg",
+                "alt": "Mobile Haircut + Beard OR Texture"
+              }
+            },
+            {
+              "name": "Los Cuts Elite Mobile Grooming",
+              "price": "$200",
+              "description": "Haircut + Beard Grooming + Texture/Shear Work + Eyebrows + precision lineup + straight-razor finish + final styling.",
+              "image": {
+                "src": "/media/booksy-tailored.jpg",
+                "alt": "Los Cuts Elite Mobile Grooming"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "travel",
+        "type": "travel",
+        "label": "Travel and booking",
+        "visible": true,
+        "fields": {
+          "heading": "Before Carlos heads your way.",
+          "paragraphs": [
+            {
+              "body": "First 15 miles from the Winston-Salem shop are included; $2 per mile beyond 15 miles."
+            },
+            {
+              "body": "Mobile appointments require a deposit. Shop haircuts remain deposit-free."
+            },
+            {
+              "body": "Final pricing may be negotiated with Carlos depending on your location and appointment needs."
+            },
+            {
+              "body": "Confirm your address, deposit amount, and appointment details with Carlos before booking."
+            }
+          ],
+          "button": "Book on Booksy",
+          "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston",
+          "question": "Questions? Text Carlos",
+          "phone": "sms:+13367506291",
+          "footer": "Booking for more than one? Explore groups & events",
+          "footerHref": "/events",
+          "signature": "BRINGING THE BEST OUT OF YOU"
+        }
+      }
+    ]
+  },
+  {
+    "id": "events",
+    "name": "Weddings & events",
+    "slug": "/events",
+    "seo": {
+      "title": "Weddings & events | LOS CUTS",
+      "description": "Personal grooming for weddings, groups, and events. Request a quote from Carlos.",
+      "image": {
+        "src": "/og.png",
+        "alt": "LOS CUTS — Mobile & Shop Barber"
+      },
+      "noindex": false
+    },
+    "sections": [
+      {
+        "id": "hero",
+        "type": "event-hero",
+        "label": "Event introduction",
+        "visible": true,
+        "fields": {
+          "back": "Back to Connect",
+          "eyebrow": "WEDDINGS · GROUPS · EVENTS",
+          "heading": "Good company.\nGreat grooming.",
+          "subtitle": "From a father-and-son visit to the wedding morning. Personal grooming for your people, all in one place.",
+          "image": {
+            "src": "",
+            "alt": ""
+          },
+          "note": "Packages are quoted personally. Final pricing is negotiable with Carlos depending on location, group size, and services."
+        }
+      },
+      {
+        "id": "packages",
+        "type": "groups",
+        "label": "Group packages",
+        "visible": true,
+        "fields": {
+          "items": [
+            {
+              "name": "Father + Son",
+              "description": "One adult and one child, together at the same location.",
+              "price": "Custom Quote"
+            },
+            {
+              "name": "Two Adult Mobile Cuts",
+              "description": "Two adults at one location. For friends, couples, brothers, roommates, or coworkers.",
+              "price": "Custom Quote"
+            },
+            {
+              "name": "Kids / Family Group",
+              "description": "Two or more children or family members at one location.",
+              "price": "Custom Quote"
+            },
+            {
+              "name": "Group Mobile Grooming — 3+",
+              "description": "Grooming for families, friends, teams, bachelor parties, and private gatherings.",
+              "price": "Custom Quote"
+            },
+            {
+              "name": "Wedding & Event Grooming",
+              "description": "Grooms, groomsmen, wedding parties, photo shoots, corporate events, and private occasions. Arranged around your group, location, and schedule.",
+              "price": "Custom Quote"
+            }
+          ]
+        }
+      },
+      {
+        "id": "inquiry",
+        "type": "quote",
+        "label": "Group inquiry",
+        "visible": true,
+        "fields": {
+          "heading": "Tell Carlos who’s coming.",
+          "subtitle": "Share your group size, services, location, and preferred date. Carlos will confirm the arrangements and a personal quote.",
+          "button": "Request a Group / Event Quote",
+          "phone": "tel:+13367506291",
+          "phoneLabel": "336-750-6291",
+          "footer": "Just you? Explore mobile appointments",
+          "href": "/mobile",
+          "signature": "LOS CUTS · MOBILE & SHOP BARBER"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gallery",
+    "name": "Gallery",
+    "slug": "/gallery",
+    "seo": {
+      "title": "Gallery | LOS CUTS",
+      "description": "Real clients. Real results. Explore haircut, fade, beard, and texture work by Carlos.",
+      "image": {
+        "src": "/og.png",
+        "alt": "LOS CUTS — Mobile & Shop Barber"
+      },
+      "noindex": false
+    },
+    "sections": [
+      {
+        "id": "gallery",
+        "type": "gallery",
+        "label": "Gallery",
+        "visible": true,
+        "fields": {
+          "heading": "GALLERY",
+          "subtitle": "REAL CLIENTS. REAL RESULTS.",
+          "footer": "Your next cut starts here.",
+          "button": "Book on Booksy",
+          "clipsHeading": "A closer look.",
+          "clips": [
+            {
+              "title": "Texture and movement",
+              "image": {
+                "src": "/media/gallery/client-clip-1.jpg",
+                "alt": "Texture and movement"
+              },
+              "video": "/media/gallery/client-clip-1.mp4"
+            },
+            {
+              "title": "A closer look at the finish",
+              "image": {
+                "src": "/media/gallery/client-clip-2.jpg",
+                "alt": "A closer look at the finish"
+              },
+              "video": "/media/gallery/client-clip-2.mp4"
+            },
+            {
+              "title": "Fade and textured top",
+              "image": {
+                "src": "/media/gallery/client-clip-3.jpg",
+                "alt": "Fade and textured top"
+              },
+              "video": "/media/gallery/client-clip-3.mp4"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "connect",
+    "name": "Connect",
+    "slug": "/connect",
+    "seo": {
+      "title": "Connect | LOS CUTS",
+      "description": "Book with Carlos, explore mobile grooming, see his work, and stay connected with Los Cuts.",
+      "image": {
+        "src": "/og.png",
+        "alt": "LOS CUTS — Mobile & Shop Barber"
+      },
+      "noindex": false
+    },
+    "sections": [
+      {
+        "id": "profile",
+        "type": "profile",
+        "label": "Connect introduction",
+        "visible": true,
+        "fields": {
+          "image": {
+            "src": "/media/carlos-about.webp",
+            "alt": "Carlos, your barber at Los Cuts"
+          },
+          "eyebrow": "LOS CUTS · MOBILE & SHOP BARBER",
+          "heading": "Carlos. Call me Los.",
+          "subtitle": "Bringing the best out of you.",
+          "location": "Winston-Salem & the Triad",
+          "button": "Book your cut",
+          "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston",
+          "detail": "Find your next appointment on Booksy"
+        }
+      },
+      {
+        "id": "social",
+        "type": "social",
+        "label": "Social links",
+        "visible": true,
+        "fields": {
+          "heading": "FOLLOW ALONG",
+          "links": [
+            {
+              "title": "YouTube",
+              "href": "https://www.youtube.com/@loscuts90"
+            },
+            {
+              "title": "Instagram",
+              "href": "https://www.instagram.com/loscuts90/"
+            },
+            {
+              "title": "TikTok",
+              "href": "https://www.tiktok.com/@loscuts90"
+            }
+          ],
+          "note": "Instagram not opening? Find @loscuts90 in the Instagram app."
+        }
+      },
+      {
+        "id": "reviews",
+        "type": "reviews",
+        "label": "Client reviews",
+        "visible": true,
+        "fields": {
+          "image": {
+            "src": "/media/client-reviews-collage.jpg",
+            "alt": "Collage of client reviews praising Carlos’s cuts, professionalism, and service"
+          },
+          "caption": "Words from the people in the chair."
+        }
+      },
+      {
+        "id": "links",
+        "type": "link-list",
+        "label": "Explore Los Cuts",
+        "visible": true,
+        "fields": {
+          "heading": "YOUR NEXT STOP",
+          "links": [
+            {
+              "title": "See the work",
+              "href": "/gallery",
+              "detail": "Fresh cuts. Real clients."
+            },
+            {
+              "title": "The barber, brought to you",
+              "href": "/mobile",
+              "detail": "Chair, tools & lighting included"
+            },
+            {
+              "title": "Weddings, groups & events",
+              "href": "/events",
+              "detail": "Grooming for your occasion"
+            },
+            {
+              "title": "CAPOBELLO™",
+              "href": "/capobello",
+              "detail": "Something new. Coming soon."
+            }
+          ]
+        }
+      },
+      {
+        "id": "film",
+        "type": "film",
+        "label": "Introduction video",
+        "visible": true,
+        "fields": {
+          "heading": "Carlos. Call me Los.",
+          "eyebrow": "MEET THE MAN BEHIND THE CUT",
+          "button": "Meet Los",
+          "video": "",
+          "image": {
+            "src": "",
+            "alt": ""
+          }
+        }
+      },
+      {
+        "id": "contact",
+        "type": "contact",
+        "label": "Contact details",
+        "visible": true,
+        "fields": {
+          "heading": "LET’S TALK",
+          "subtitle": "Questions about a cut or an occasion? Reach Carlos directly.",
+          "phone": "tel:+13367506291",
+          "phoneLabel": "336-750-6291",
+          "sms": "sms:+13367506291",
+          "email": "mailto:Los90@loscuts.com",
+          "emailLabel": "Los90@loscuts.com",
+          "address": "4680 Brownsboro Rd., Building C\nWinston-Salem, NC 27106",
+          "shop": "The Shave Cave Barber Lounge",
+          "map": "https://www.google.com/maps/search/?api=1&query=Shave+Cave+Barber+Lounge+4680+Brownsboro+Rd+Winston-Salem+NC",
+          "hours": "By appointment",
+          "hoursNote": "Check availability on Booksy",
+          "button": "Save Carlos’s contact",
+          "href": "/carlos-ontiveros.vcf",
+          "footer": "More from Carlos · CEO Hosting U",
+          "footerHref": "https://www.ceohostingu.com/",
+          "signature": "Bringing the best out of you.",
+          "location": "WINSTON-SALEM & THE TRIAD",
+          "bookingHref": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston"
+        }
+      }
+    ]
+  },
+  {
+    "id": "items",
+    "name": "Shop CAPOBELLO",
+    "slug": "/items",
+    "seo": {
+      "title": "Shop CAPOBELLO | LOS CUTS",
+      "description": "The CAPOBELLO 3-Piece Styling Kit: sea salt spray, texture powder, and a styling comb.",
+      "image": {
+        "src": "/og.png",
+        "alt": "LOS CUTS — Mobile & Shop Barber"
+      },
+      "noindex": false
+    },
+    "sections": [
+      {
+        "id": "kit",
+        "type": "kit",
+        "label": "Styling kit",
+        "visible": true,
+        "fields": {
+          "eyebrow": "CAPOBELLO™ · BY LOS CUTS",
+          "heading": "Style like\na boss.",
+          "subtitle": "Three essentials. One finishing touch.",
+          "name": "3-Piece Styling Kit",
+          "price": "$34.99",
+          "priceNote": "USD · Online",
+          "description": "250 mL sea salt spray, texture powder, and a styling comb.",
+          "shipping": "Shipping charged separately at checkout.",
+          "button": "Shop the kit",
+          "image": {
+            "src": "/media/capobello-coming-soon.png",
+            "alt": "CAPOBELLO coming-soon artwork with a shadowed spray bottle and comb"
+          },
+          "caption": "A first look. Final product photography coming soon."
+        }
+      },
+      {
+        "id": "lineup",
+        "type": "lineup",
+        "label": "Kit contents",
+        "visible": true,
+        "fields": {
+          "eyebrow": "THE DAILY LINEUP",
+          "heading": "Inside the kit.",
+          "items": [
+            {
+              "name": "Sea salt spray",
+              "detail": "250 mL · Your styling routine starts here."
+            },
+            {
+              "name": "Texture powder",
+              "detail": "The next step in your styling lineup."
+            },
+            {
+              "name": "Styling comb",
+              "detail": "Bring the look together."
+            }
+          ]
+        }
+      },
+      {
+        "id": "links",
+        "type": "link-list",
+        "label": "More from Los",
+        "visible": true,
+        "fields": {
+          "heading": "Be here for what’s next.",
+          "links": [
+            {
+              "title": "Get first dibs",
+              "href": "/capobello",
+              "detail": ""
+            },
+            {
+              "title": "Connect with Los",
+              "href": "/connect",
+              "detail": ""
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "capobello",
+    "name": "CAPOBELLO updates",
+    "slug": "/capobello",
+    "seo": {
+      "title": "CAPOBELLO updates | LOS CUTS",
+      "description": "Get ready for the next CAPOBELLO drop. Men’s grooming by Los Cuts.",
+      "image": {
+        "src": "/og.png",
+        "alt": "LOS CUTS — Mobile & Shop Barber"
+      },
+      "noindex": false
+    },
+    "sections": [
+      {
+        "id": "signup",
+        "type": "signup",
+        "label": "Drop updates",
+        "visible": true,
+        "fields": {
+          "eyebrow": "CAPOBELLO™ · BY LOS CUTS",
+          "heading": "Get first dibs\non the next drop.",
+          "subtitle": "A new chapter in grooming. Early access and future offers, all in one place.",
+          "emailHeading": "Stay in the know.",
+          "emailText": "Join with just your email. No phone number needed.",
+          "emailButton": "Join the email list",
+          "emailNote": "Choose your email preferences on the signup page.",
+          "pending": "Our email list opens soon. Follow Los Cuts for the latest while we get ready.",
+          "follow": "Follow Los Cuts",
+          "followHref": "https://www.instagram.com/loscuts90/",
+          "image": {
+            "src": "/media/capobello-coming-soon.png",
+            "alt": "CAPOBELLO men’s grooming, coming soon by Los Cuts"
+          },
+          "caption": "Premium grooming. A new chapter.",
+          "links": [
+            {
+              "title": "Shop CAPOBELLO",
+              "href": "/items",
+              "detail": ""
+            },
+            {
+              "title": "Connect with Los",
+              "href": "/connect",
+              "detail": ""
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "recommended-tools",
+    "name": "Recommended tools",
+    "slug": "/recommended-tools",
+    "seo": {
+      "title": "Recommended tools | LOS CUTS",
+      "description": "Barber tools, mobile gear, and grooming essentials selected by Los.",
+      "image": {
+        "src": "/og.png",
+        "alt": "LOS CUTS — Mobile & Shop Barber"
+      },
+      "noindex": false
+    },
+    "sections": [
+      {
+        "id": "tools",
+        "type": "tools",
+        "label": "Recommended tools",
+        "visible": true,
+        "fields": {
+          "eyebrow": "THE LOS CUTS LINEUP",
+          "heading": "Recommended tools.",
+          "subtitle": "Barber tools, mobile gear, and grooming essentials.",
+          "disclosure": "As an Amazon Associate I earn from qualifying purchases.",
+          "featuredLabel": "USED BY LOS",
+          "featuredNote": "Shown: white SC421W. The Amazon link opens the black SC403B model.",
+          "featuredButton": "View black model on Amazon (paid link)",
+          "products": [
+            {
+              "name": "StyleCraft Saber Professional Trimmer",
+              "color": "White · SC421W",
+              "category": "Barber tools",
+              "href": "https://www.amazon.com/dp/B0FSPGWYBT?tag=loscuts90-20",
+              "image": {
+                "src": "/media/tools/0.jpg",
+                "alt": "StyleCraft Saber Professional Trimmer, White · SC421W"
+              }
+            },
+            {
+              "name": "BaBylissPRO UVFOIL Double-Foil Shaver",
+              "color": "Black",
+              "category": "Barber tools",
+              "href": "https://link.amazon/B08RkGHAb",
+              "image": {
+                "src": "/media/tools/1.jpg",
+                "alt": "BaBylissPRO UVFOIL Double-Foil Shaver, Black"
+              }
+            },
+            {
+              "name": "TPOB Mini Skull Foil Shaver",
+              "color": "Slime Green",
+              "category": "Barber tools",
+              "href": "https://link.amazon/B08Wor2zz",
+              "image": {
+                "src": "/media/tools/2.jpg",
+                "alt": "TPOB Mini Skull Foil Shaver, Slime Green"
+              }
+            },
+            {
+              "name": "TPOB Play Professional Hair Clipper",
+              "color": "Blackout",
+              "category": "Barber tools",
+              "href": "https://link.amazon/B0cgew9IE",
+              "image": {
+                "src": "/media/tools/3.jpg",
+                "alt": "TPOB Play Professional Hair Clipper, Blackout"
+              }
+            },
+            {
+              "name": "TPOB Mini Play Professional Clipper",
+              "color": "White",
+              "category": "Barber tools",
+              "href": "https://link.amazon/B00b6Pxuk",
+              "image": {
+                "src": "/media/tools/4.jpg",
+                "alt": "TPOB Mini Play Professional Clipper, White"
+              }
+            },
+            {
+              "name": "TPOB X Deluxe Trimmer",
+              "color": "White",
+              "category": "Barber tools",
+              "href": "https://link.amazon/B08VE2aYy",
+              "image": {
+                "src": "/media/tools/5.jpg",
+                "alt": "TPOB X Deluxe Trimmer, White"
+              }
+            },
+            {
+              "name": "COCCO Digital Gap Graphene Replacement Blade",
+              "color": "Ambassador Graphene Blade",
+              "category": "Replacement blades",
+              "href": "https://link.amazon/B0d2oFjw6",
+              "image": {
+                "src": "/media/tools/6.jpg",
+                "alt": "COCCO Digital Gap Graphene Replacement Blade, Ambassador Graphene Blade"
+              }
+            },
+            {
+              "name": "COCCO Veloce Pro Trimmer",
+              "color": "Pearl White",
+              "category": "Barber tools",
+              "href": "https://link.amazon/B077bs0Q7",
+              "image": {
+                "src": "/media/tools/7.jpg",
+                "alt": "COCCO Veloce Pro Trimmer, Pearl White"
+              }
+            },
+            {
+              "name": "COCCO MBS Barber Backpack & Mobile Station",
+              "color": "Black",
+              "category": "Mobile gear",
+              "href": "https://link.amazon/B0cUOaYIj",
+              "image": {
+                "src": "/media/tools/8.jpg",
+                "alt": "COCCO MBS Barber Backpack & Mobile Station, Black"
+              }
+            },
+            {
+              "name": "RUKEJUNE Rolling Mobile Barber Station",
+              "color": "Iron Grey",
+              "category": "Mobile gear",
+              "href": "https://link.amazon/B07ga7i9L",
+              "image": {
+                "src": "/media/tools/9.jpg",
+                "alt": "RUKEJUNE Rolling Mobile Barber Station, Iron Grey"
+              }
+            },
+            {
+              "name": "Wild Willies The Better Brush",
+              "color": "Round beard & hair brush",
+              "category": "Grooming & styling",
+              "href": "https://link.amazon/B08J5fV9g",
+              "image": {
+                "src": "/media/tools/10.jpg",
+                "alt": "Wild Willies The Better Brush, Round beard & hair brush"
+              }
+            }
+          ],
+          "links": [
+            {
+              "title": "Shop CAPOBELLO",
+              "href": "/items",
+              "detail": ""
+            },
+            {
+              "title": "Connect with Los",
+              "href": "/connect",
+              "detail": ""
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "site",
+    "name": "Navigation & footer",
+    "slug": "@site",
+    "seo": {
+      "title": "Navigation & footer | LOS CUTS",
+      "description": "Website navigation and branding.",
+      "image": {
+        "src": "/og.png",
+        "alt": "LOS CUTS — Mobile & Shop Barber"
+      },
+      "noindex": false
+    },
+    "sections": [
+      {
+        "id": "navigation",
+        "type": "navigation",
+        "label": "Navigation and branding",
+        "visible": true,
+        "fields": {
+          "brand": "LOS CUTS",
+          "tagline": "MOBILE & SHOP BARBER",
+          "logo": {
+            "src": "/media/los-cuts-monogram.svg",
+            "alt": "Los Cuts home"
+          },
+          "links": [
+            {
+              "title": "Home",
+              "href": "/",
+              "detail": ""
+            },
+            {
+              "title": "Services",
+              "href": "/services",
+              "detail": ""
+            },
+            {
+              "title": "Gallery",
+              "href": "/gallery",
+              "detail": ""
+            },
+            {
+              "title": "About Los",
+              "href": "/about",
+              "detail": ""
+            },
+            {
+              "title": "Mobile barber",
+              "href": "/mobile",
+              "detail": ""
+            },
+            {
+              "title": "Weddings & events",
+              "href": "/events",
+              "detail": ""
+            },
+            {
+              "title": "CAPOBELLO",
+              "href": "/capobello",
+              "detail": ""
+            },
+            {
+              "title": "Items",
+              "href": "/items",
+              "detail": ""
+            },
+            {
+              "title": "Tools",
+              "href": "/recommended-tools",
+              "detail": ""
+            },
+            {
+              "title": "Connect",
+              "href": "/connect",
+              "detail": ""
+            }
+          ],
+          "button": "Book your cut",
+          "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston"
+        }
+      },
+      {
+        "id": "footer",
+        "type": "footer",
+        "label": "Website footer",
+        "visible": true,
+        "fields": {
+          "heading": "Bringing the best out of you.",
+          "subtitle": "LOS CUTS · PREMIUM GROOMING · WHEREVER YOU ARE"
+        }
+      }
+    ]
+  }
+]

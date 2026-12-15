@@ -1,0 +1,231 @@
+.cms-editor {
+  min-height: 100vh;
+  background: #f5f6f7;
+  color: #20262b;
+  font-family: Arial, sans-serif;
+}
+.cms-editor * {
+  box-sizing: border-box;
+}
+.cms-editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #131b20;
+  color: #fff;
+  padding: 20px 32px;
+  gap: 20px;
+}
+.cms-editor-header > a {
+  font-size: 22px;
+  font-weight: 700;
+}
+.cms-editor-header span {
+  font-size: 14px;
+  font-weight: 400;
+  margin-left: 18px;
+  color: #d6bc7b;
+}
+.cms-editor-header nav {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+.cms-editor-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 850px);
+  max-width: 1250px;
+  margin: auto;
+  gap: 40px;
+  padding: 32px;
+}
+.cms-editor aside nav {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 28px;
+}
+.cms-editor aside nav a {
+  padding: 10px 14px;
+  border-left: 3px solid transparent;
+}
+.cms-editor aside a[aria-current] {
+  border-color: #a78035;
+  background: #e4e8e9;
+  font-weight: bold;
+}
+.cms-editor aside small {
+  margin-left: 12px;
+}
+.cms-editor h1 {
+  font-size: 32px;
+  margin: 0 0 12px;
+}
+.cms-editor h2 {
+  font-size: 19px;
+}
+.cms-editor p {
+  line-height: 1.6;
+}
+.cms-editor label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 18px 0;
+}
+.cms-editor input,
+.cms-editor textarea,
+.cms-editor select {
+  display: block;
+  width: 100%;
+  border: 1px solid #9aa5ac;
+  background: white;
+  color: #20262b;
+  padding: 11px;
+  margin-top: 7px;
+  border-radius: 4px;
+  font: inherit;
+}
+.cms-editor input:focus-visible,
+.cms-editor textarea:focus-visible,
+.cms-editor button:focus-visible,
+.cms-editor a:focus-visible {
+  outline: 3px solid #b38b36;
+  outline-offset: 3px;
+}
+.cms-editor textarea {
+  resize: vertical;
+}
+.cms-editor button,
+.cms-savebar > a {
+  padding: 10px 16px;
+  border: 1px solid #8c979d;
+  border-radius: 4px;
+  background: white;
+  color: #20262b;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.cms-editor button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.cms-savebar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f5f6f7;
+  padding: 16px 0;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #c6cdd1;
+}
+.cms-editor .cms-publish {
+  background: #143e2e;
+  color: #fff;
+  border-color: #143e2e;
+  margin-left: auto;
+}
+.cms-section {
+  background: white;
+  padding: 20px;
+  margin: 18px 0;
+  border: 1px solid #cbd1d4;
+  border-radius: 6px;
+}
+.cms-editor summary {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 0;
+}
+.cms-editor fieldset {
+  border: 1px solid #cbd1d4;
+  padding: 16px;
+  margin: 22px 0;
+  min-width: 0;
+}
+.cms-editor legend {
+  font-weight: 600;
+  font-size: 15px;
+  padding: 0 8px;
+}
+.cms-editor .cms-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cms-editor .cms-check input {
+  display: inline;
+  width: auto;
+  margin: 0;
+}
+.cms-photo-field img {
+  width: 120px;
+  height: 100px;
+  object-fit: cover;
+}
+.cms-list details {
+  border-bottom: 1px solid #cbd1d4;
+  padding: 12px 0;
+}
+.cms-row-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cms-add {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.cms-add label {
+  flex: 1;
+}
+.cms-notice {
+  padding: 16px;
+  background: #fff0c0;
+  border-left: 4px solid #ad8120;
+}
+.cms-editor aside > details {
+  margin: 20px 0;
+}
+.cms-editor a {
+  text-decoration: none;
+  color: inherit;
+}
+@media (max-width: 800px) {
+  .cms-editor-layout {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 20px;
+  }
+  .cms-editor aside nav {
+    flex-direction: row;
+    overflow: auto;
+  }
+  .cms-editor aside nav a {
+    flex-shrink: 0;
+  }
+  .cms-editor-header {
+    padding: 16px;
+    align-items: start;
+  }
+  .cms-editor-header nav {
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 13px;
+  }
+  .cms-editor-header span {
+    display: block;
+    margin: 5px 0 0;
+  }
+  .cms-savebar {
+    top: 0;
+  }
+  .cms-editor .cms-publish {
+    margin-left: 0;
+  }
+}
+
+.cms-editor-layout > aside, .cms-editor-content { min-width: 0; }

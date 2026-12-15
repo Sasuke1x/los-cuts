@@ -22,17 +22,19 @@ import {
 import { BOOKSY } from '../booking';
 export default function Gallery({
   initialWork,
+  cmsFields: f,
   embedded = false,
   expanded = true,
 }: {
   initialWork: Work[];
+  cmsFields?: any;
   embedded?: boolean;
   expanded?: boolean;
 }) {
   const work = useGalleryWork(initialWork);
   const [category, setCategory] = useState('All Work'),
     [selected, setSelected] = useState<Work | null>(null);
-  const clips = [
+  const defaultClips = [
     { id: 1, title: 'Texture and movement', categories: ['Shear & Texture'] },
     {
       id: 2,
@@ -45,6 +47,9 @@ export default function Gallery({
       categories: ['Fades', 'Shear & Texture'],
     },
   ].filter((p) => category === 'All Work' || p.categories.includes(category));
+  const clips = f
+    ? f.clips.map((c: any, i: number) => ({ ...c, id: i, custom: true }))
+    : defaultClips;
   const filtered = (embedded && !expanded ? work.slice(0, 3) : work).filter(
     (p) => category === 'All Work' || p.categories.includes(category),
   );
@@ -62,8 +67,10 @@ export default function Gallery({
       aria-label="Haircut gallery"
     >
       <div className="lc-page-heading">
-        <Heading>{embedded ? 'FEATURED WORK' : 'GALLERY'}</Heading>
-        <p>REAL CLIENTS. REAL RESULTS.</p>
+        <Heading>
+          {f?.heading || (embedded ? 'FEATURED WORK' : 'GALLERY')}
+        </Heading>
+        <p>{f?.subtitle || 'REAL CLIENTS. REAL RESULTS.'}</p>
       </div>
       <Tabs
         value={category}
@@ -140,17 +147,25 @@ export default function Gallery({
       {!embedded && clips.length > 0 && (
         <section className="client-clips">
           <p className="kicker">THE DETAILS IN MOTION</p>
-          <h2>A closer look.</h2>
+          <h2>{f?.clipsHeading || 'A closer look.'}</h2>
           <div>
-            {clips.map((c) => (
+            {clips.map((c: any) => (
               <article key={c.id}>
                 <video
                   controls
                   playsInline
                   muted
                   preload="none"
-                  poster={`/media/gallery/client-clip-${c.id}.jpg`}
-                  src={`/media/gallery/client-clip-${c.id}.mp4`}
+                  poster={
+                    c.custom
+                      ? c.image.src
+                      : `/media/gallery/client-clip-${c.id}.jpg`
+                  }
+                  src={
+                    c.custom
+                      ? c.video
+                      : `/media/gallery/client-clip-${c.id}.mp4`
+                  }
                   aria-label={c.title}
                 />
                 <h3>{c.title}</h3>
@@ -161,9 +176,9 @@ export default function Gallery({
       )}
       {(!embedded || expanded) && (
         <footer className="work-footer">
-          <h2>Your next cut starts here.</h2>
+          <h2>{f?.footer || 'Your next cut starts here.'}</h2>
           <a className="gold-button" href={BOOKSY}>
-            Book on Booksy <ArrowUpRight size={17} />
+            {f?.button || 'Book on Booksy'} <ArrowUpRight size={17} />
           </a>
           <a href="/connect">Connect with Carlos</a>
         </footer>

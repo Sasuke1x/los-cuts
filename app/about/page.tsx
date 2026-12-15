@@ -1,4 +1,9 @@
-import {Crown,Users,Diamond,MapPin,ArrowRight} from 'lucide-react';
-import {BOOKSY} from '../booking';
-export const metadata={title:'About Los | LOS CUTS'};
-export default function About(){return <main className="lc-narrow lc-about"><div className="lc-page-heading"><h1>ABOUT LOS</h1><p>PASSION. EXPERIENCE. COMMUNITY.</p></div><img className="lc-about-photo" src="/media/carlos-about.webp" alt="Carlos Ontiveros at work in the barbershop"/><p>I’m Carlos — call me Los. I’m a barber dedicated to precision, quality, and making every client look and feel their best. Whether in the shop or on the go, my goal is to bring professional grooming and a personal experience to every cut.</p><div className="lc-about-values"><span><Crown/>Precision in every detail</span><span><Users/>Personal care for every client</span><span><Diamond/>In-shop & mobile services</span><span><MapPin/>Winston-Salem & beyond</span></div><a className="gold-button" href={BOOKSY}>BOOK YOUR CUT <ArrowRight size={18}/></a><p className="lc-signature">More than a haircut.<br/>It’s a lifestyle.</p><a className="text-link" href="/connect">Meet Los · Watch the introduction <ArrowRight size={16}/></a><a className="text-link" href="/explore#reviews">Client reviews & more about Los <ArrowRight size={16}/></a></main>}
+import PublishedPage from '../cms-page';
+import { pageMetadata } from '../../lib/cms-metadata';
+export const dynamic = 'force-dynamic';
+export function generateMetadata() {
+  return pageMetadata('about');
+}
+export default function Page() {
+  return <PublishedPage id="about" />;
+}

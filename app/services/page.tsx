@@ -1,7 +1,9 @@
-'use client';
-import {ArrowRight,ChevronRight} from 'lucide-react';
-import {Tabs,TabsList,TabsTrigger,TabsContent} from '@/components/ui/tabs';
-import {BOOKSY} from '../booking';
-import data from '../../content/grooming.json';
-const shop=[{name:'Haircuts & Fades',image:'work-01.webp'},{name:'Beards & Grooming',image:'work-03.webp'},{name:'Shear Work / Texture',image:'work-09.webp'},{name:'Lineups & Finishing',image:'work-10.webp'},{name:'Kids Cuts',image:null},{name:'Specialty Cuts',image:'work-12.webp'}];
-export default function Services(){return <main className="lc-narrow lc-services"><div className="lc-page-heading"><h1>SERVICES</h1><p>QUALITY CUTS. TAILORED TO YOU.</p></div><Tabs defaultValue="shop"><TabsList className="lc-service-tabs" aria-label="Service location"><TabsTrigger value="shop">IN SHOP</TabsTrigger><TabsTrigger value="mobile">MOBILE</TabsTrigger></TabsList><TabsContent value="shop"><div className="lc-service-list">{shop.map(s=><a href={BOOKSY} key={s.name} className="lc-service-row">{s.image?<img src={`/media/gallery/${s.image}`} alt=""/>:<span className="lc-service-placeholder">LC</span>}<span><strong>{s.name}</strong><small>View price on Booksy</small></span><ChevronRight size={18}/></a>)}</div></TabsContent><TabsContent value="mobile"><div className="lc-service-list">{data.mobile.map((s,i)=><a href="/mobile" key={s.name} className="lc-service-row"><img src={['/media/gallery/work-07.webp','/media/gallery/work-14.webp','/media/gallery/work-15.webp'][i]} alt=""/><span><strong>{s.name}</strong><small>{s.price}</small></span><ChevronRight size={18}/></a>)}</div><p className="lc-service-note">Chair, lighting, cordless tools, and supplies brought to you. No outlet needed.</p><a className="text-link" href="/mobile">Mobile packages & travel details <ArrowRight size={16}/></a></TabsContent></Tabs><a className="gold-button" href={BOOKSY}>VIEW FULL PRICING <ArrowRight size={18}/></a><div className="lc-service-banner"><img src="/media/gallery/client-clip-3.jpg" alt="Detail of Carlos’s haircut work"/><p>PREMIUM GROOMING.<br/>PERSONAL CARE.</p></div></main>}
+import PublishedPage from '../cms-page';
+import { pageMetadata } from '../../lib/cms-metadata';
+export const dynamic = 'force-dynamic';
+export function generateMetadata() {
+  return pageMetadata('services');
+}
+export default function Page() {
+  return <PublishedPage id="services" />;
+}
