@@ -54,7 +54,7 @@ export default function SiteShell({
   const footer = settings?.sections.find(
     (s: any) => s.type === 'footer' && s.visible,
   )?.fields;
-  const links = nav
+  const links: string[][] = nav
     ? nav.links.map((x: any) => [x.title, x.href])
     : settings
       ? []
