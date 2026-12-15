@@ -22,3 +22,8 @@ jobs:
         env:
           DATA_DIR: /tmp/los-cuts-build
           SITE_URL: https://www.loscuts.com
+      - run: npm install --no-save --package-lock=false @playwright/test
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/cms-browser.mjs
+        env:
+          DATA_DIR: /tmp/los-cuts-browser
