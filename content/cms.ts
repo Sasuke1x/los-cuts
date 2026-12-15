@@ -216,6 +216,7 @@ export const sectionTypes: Record<
       address: long('Shop address'),
       shop: text('Shop name'),
       map: url('Map destination'),
+      bookingHref: url('Appointment destination'),
       hours: text('Availability'),
       hoursNote: text('Availability note'),
       ...action,
