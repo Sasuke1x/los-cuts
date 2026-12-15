@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
   ArrowUpRight,
   MapPin,
@@ -232,6 +232,7 @@ function Quote({ f }: { f: any }) {
     </>
   );
 }
+function HomeGallery({work,f}:{work:Work[];f:any}){const [expanded,setExpanded]=useState(false);const edge=useRef<HTMLDivElement>(null);useEffect(()=>{let y=window.scrollY;const show=()=>{const down=window.scrollY>y;y=window.scrollY;if(down&&edge.current&&edge.current.getBoundingClientRect().top<window.innerHeight-40)setExpanded(true)};window.addEventListener('scroll',show,{passive:true});return ()=>window.removeEventListener('scroll',show)},[]);return <><Gallery initialWork={work} embedded expanded={expanded} cmsFields={f}/><div ref={edge} className="lc-gallery-edge"/></>}
 export default function CmsRenderer({
   document: page,
   media,
@@ -277,14 +278,7 @@ function Content({
   switch (s.type) {
     case 'home-hero':
       return <HomeShowcase initialWork={work} cmsFields={f} heroOnly />;
-    case 'gallery':
-      return (
-        <Gallery
-          initialWork={work}
-          embedded={page.id === 'home'}
-          cmsFields={f}
-        />
-      );
+    case 'gallery': return page.id==='home'?<HomeGallery work={work} f={f}/>:<Gallery initialWork={work} cmsFields={f}/>;
     case 'intro':
       return (
         <>
@@ -608,7 +602,7 @@ function Content({
                   </small>
                 </span>
               </a>
-              <a href={f.href}>
+              <a href={f.bookingHref}>
                 <span>
                   {f.hours}
                   <small>{f.hoursNote}</small>
