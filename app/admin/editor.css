@@ -227,3 +227,5 @@
     margin-left: 0;
   }
 }
+
+.cms-editor-layout > aside, .cms-editor-content { min-width: 0; }
