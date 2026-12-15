@@ -10,13 +10,13 @@ const server=spawn(process.execPath,['.next/standalone/server.js'],{env:{...proc
 let browser;
 try{
  let ready=false;for(let i=0;i<60;i++){try{if((await fetch(origin+'/api/health')).ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,500));}assert.ok(ready,'server starts');
- browser=await chromium.launch();const page=await browser.newPage();
+ browser=await chromium.launch();const context=await browser.newContext();const page=await context.newPage();
  for(const route of ['/','/about','/services','/mobile','/events','/gallery','/connect','/items','/capobello','/recommended-tools']){const response=await page.goto(origin+route);assert.equal(response.status(),200,route);assert.ok(await page.locator('h1').count(),route+' has a heading');}
  await page.goto(origin+'/admin');await page.waitForURL('**/admin/login');
  await page.goto(origin+'/admin/preview/home');await page.waitForURL('**/admin/login');
  await page.getByLabel('Website password').fill(password);await page.getByRole('button',{name:'Sign in',exact:true}).click();await page.waitForURL('**/admin');
  await page.getByText('Search & social sharing',{exact:true}).click();await page.getByRole('textbox',{name:'Search title',exact:true}).fill('CI private draft title');await page.getByRole('button',{name:'Save draft',exact:true}).click();await page.getByRole('status').filter({hasText:'Draft saved.'}).waitFor();
- const publicPage=await browser.newPage();await publicPage.goto(origin);assert.notEqual(await publicPage.title(),'CI private draft title');
+ const publicContext=await browser.newContext();const publicPage=await publicContext.newPage();await publicPage.goto(origin);assert.notEqual(await publicPage.title(),'CI private draft title');
  const preview=await page.context().newPage();await preview.goto(origin+'/admin/preview/home');await preview.getByText('Private saved draft',{exact:false}).waitFor();
  await page.getByRole('button',{name:'Publish changes',exact:true}).click();await page.getByRole('status').filter({hasText:'Published.'}).waitFor();await publicPage.reload();assert.equal(await publicPage.title(),'CI private draft title');
  await page.getByText('Restore an earlier published version',{exact:true}).click();await page.getByRole('button',{name:'Restore as draft',exact:true}).click();await page.getByRole('status').filter({hasText:'Previous version restored'}).waitFor();await publicPage.reload();assert.equal(await publicPage.title(),'CI private draft title');
