@@ -1,9 +1,12 @@
-import {chromium} from '@playwright/test';
+import {createRequire} from 'node:module';
+import {cp} from 'node:fs/promises';
+const {chromium}=createRequire('/tmp/cms-browser-deps/package.json')('@playwright/test');
 import {spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
 const origin='http://127.0.0.1:3100';
 const password='ci-only-editor-password-no-real-data';
-const server=spawn('npm',['run','start','--','--port','3100'],{env:{...process.env,SITE_URL:origin,GALLERY_ADMIN_PASSWORD:password},stdio:'inherit'});
+await cp('public','.next/standalone/public',{recursive:true});await cp('.next/static','.next/standalone/.next/static',{recursive:true});
+const server=spawn(process.execPath,['.next/standalone/server.js'],{env:{...process.env,HOSTNAME:'127.0.0.1',PORT:'3100',SITE_URL:origin,GALLERY_ADMIN_PASSWORD:password},stdio:'inherit'});
 let browser;
 try{
  let ready=false;for(let i=0;i<60;i++){try{if((await fetch(origin+'/api/health')).ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,500));}assert.ok(ready,'server starts');
