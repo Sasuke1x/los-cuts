@@ -1,6 +1,9 @@
-import Connect from './connect-client';
-import { siteMedia } from '../../db/site-media';
+import PublishedPage from '../cms-page';
+import { pageMetadata } from '../../lib/cms-metadata';
 export const dynamic = 'force-dynamic';
+export function generateMetadata() {
+  return pageMetadata('connect');
+}
 export default function Page() {
-  return <Connect media={siteMedia()} />;
+  return <PublishedPage id="connect" />;
 }
