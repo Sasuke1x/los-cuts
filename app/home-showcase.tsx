@@ -62,7 +62,7 @@ export default function HomeShowcase({
     return () => clearInterval(t);
   }, [paused, photos.length]);
   return (
-    <div className="lc-home">
+    <div className={heroOnly?undefined:"lc-home"}>
       <section className="lc-hero">
         <div className="lc-hero-photo">
           {photos.map((p, i) => (
@@ -90,12 +90,12 @@ export default function HomeShowcase({
           </button>
         </div>
         <div className="lc-hero-copy">
-          <p className="lc-eyebrow">
+          <p className="lc-eyebrow" style={{whiteSpace:"pre-line"}}>
             {f?.eyebrow || 'PREMIUM GROOMING. WHEREVER YOU ARE.'}
           </p>
           <h1>
             {f ? (
-              <span style={{ whiteSpace: 'pre-line' }}>{f.heading}</span>
+              <>{f.heading.split('\n').map((line:string,i:number,lines:string[]) => <span key={i}>{i>0&&<br/>}{i===lines.length-1?<em>{line}</em>:line}</span>)}</>
             ) : (
               <>
                 BRINGING
@@ -106,7 +106,7 @@ export default function HomeShowcase({
               </>
             )}
           </h1>
-          <p className="lc-location">
+          <p className="lc-location" style={{whiteSpace:"pre-line"}}>
             {f?.location || 'SHOP · MOBILE BARBER · WINSTON-SALEM & BEYOND.'}
           </p>
           <a className="gold-button" href={f?.href || BOOKSY}>
