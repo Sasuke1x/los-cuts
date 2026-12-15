@@ -14,7 +14,7 @@ try{
  for(const route of ['/','/about','/services','/mobile','/events','/gallery','/connect','/items','/capobello','/recommended-tools']){const response=await page.goto(origin+route);assert.equal(response.status(),200,route);assert.ok(await page.locator('h1').count(),route+' has a heading');}
  await page.goto(origin+'/admin');await page.waitForURL('**/admin/login');
  await page.goto(origin+'/admin/preview/home');await page.waitForURL('**/admin/login');
- await page.getByLabel('Website password').fill(password);await page.getByRole('button',{name:'Sign in',exact:true}).click();await page.waitForURL('**/admin');
+ await page.getByLabel('Website password').fill(password);await page.getByRole('button',{name:'Sign in',exact:true}).click();await page.waitForURL('**/admin');await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'editor fits a phone screen');await page.setViewportSize({width:1280,height:900});
  await page.getByText('Search & social sharing',{exact:true}).click();await page.getByRole('textbox',{name:'Search title',exact:true}).fill('CI private draft title');await page.getByRole('button',{name:'Save draft',exact:true}).click();await page.getByRole('status').filter({hasText:'Draft saved.'}).waitFor();
  const publicContext=await browser.newContext();const publicPage=await publicContext.newPage();await publicPage.goto(origin);assert.notEqual(await publicPage.title(),'CI private draft title');
  const preview=await page.context().newPage();await preview.goto(origin+'/admin/preview/home');await preview.getByText('Private saved draft',{exact:false}).waitFor();
