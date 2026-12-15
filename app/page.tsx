@@ -1,4 +1,9 @@
-import HomeShowcase from './home-showcase';
-import {listWork} from '../db/gallery';
-export const dynamic='force-dynamic';
-export default async function Page(){return <HomeShowcase initialWork={await listWork()}/>}
+import PublishedPage from './cms-page';
+import { pageMetadata } from '../lib/cms-metadata';
+export const dynamic = 'force-dynamic';
+export function generateMetadata() {
+  return pageMetadata('home');
+}
+export default function Page() {
+  return <PublishedPage id="home" />;
+}
