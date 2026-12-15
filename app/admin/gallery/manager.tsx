@@ -84,7 +84,12 @@ export default function Manager() {
     }
   }
   async function remove(item: Work) {
-    if (!window.confirm(`Delete “${item.title}”? This removes it from the gallery and homepage. This cannot be undone.`)) return;
+    if (
+      !window.confirm(
+        `Delete “${item.title}”? This removes it from the gallery and homepage. This cannot be undone.`,
+      )
+    )
+      return;
     setBusy(true);
     try {
       const response = await fetch('/api/gallery/manage', {
@@ -93,12 +98,15 @@ export default function Manager() {
         body: JSON.stringify({ id: item.id }),
       });
       const result = await response.json();
-      if (!response.ok) throw Error(result.error || 'Could not delete the photo.');
+      if (!response.ok)
+        throw Error(result.error || 'Could not delete the photo.');
       setItems((current) => current.filter((photo) => photo.id !== item.id));
       setOpen(false);
       setNotice('Photo deleted from the gallery and homepage.');
     } catch (error) {
-      setNotice(error instanceof Error ? error.message : 'Could not delete the photo.');
+      setNotice(
+        error instanceof Error ? error.message : 'Could not delete the photo.',
+      );
     } finally {
       setBusy(false);
     }
@@ -134,6 +142,9 @@ export default function Manager() {
         </div>
         <a href="/gallery">View public gallery ↗</a>
       </header>
+      <a href="/admin" className="text-link">
+        Edit pages, photos & SEO
+      </a>
       <SiteMediaManager />
       <div className="manager-toolbar">
         <p>
@@ -177,7 +188,12 @@ export default function Manager() {
                 ↓ Move down
               </button>
             </div>
-            <button className="manager-delete" disabled={busy} onClick={() => remove(item)} aria-label={`Delete ${item.title}`}>
+            <button
+              className="manager-delete"
+              disabled={busy}
+              onClick={() => remove(item)}
+              aria-label={`Delete ${item.title}`}
+            >
               Delete photo
             </button>
           </article>
