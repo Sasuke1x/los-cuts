@@ -1,0 +1,49 @@
+.cms-lines {
+  white-space: pre-line;
+}
+.cms-custom-page {
+  padding-block: 40px;
+}
+.cms-text-section {
+  margin-bottom: 32px;
+}
+.cms-photo {
+  margin: 24px 0;
+}
+.cms-photo img {
+  width: 100%;
+  max-height: 720px;
+  object-fit: contain;
+}
+.cms-photo figcaption {
+  margin-top: 10px;
+  color: #b8b2a5;
+}
+.cms-photo-collection {
+  margin: 32px 0;
+}
+.cms-photo-collection > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+.cms-photo-collection figure {
+  margin: 0;
+}
+.cms-photo-collection img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+.cms-photo-collection figcaption {
+  margin-top: 8px;
+}
+.cms-preview-bar {
+  background: #fff4ce;
+  color: #262015;
+  padding: 14px;
+  text-align: center;
+}
+.cms-preview-bar a {
+  text-decoration: underline;
+}
