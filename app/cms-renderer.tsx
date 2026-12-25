@@ -21,6 +21,7 @@ import type { PageDocument, Section, ImageValue } from '../content/cms';
 import type { Work } from '../content/gallery-types';
 import type { SiteMedia } from '../content/site-media';
 import { BOOKSY, Booking } from './booking';
+import Experience from './experience';
 import HomeShowcase from './home-showcase';
 import Gallery from './gallery/gallery-client';
 import './commerce.css';
@@ -160,7 +161,7 @@ function Tools({ f }: { f: any }) {
                 target="_blank"
                 rel="sponsored noopener noreferrer"
               >
-                View on Amazon (paid link)
+                {f.productButton}
                 <ArrowUpRight size={15} />
               </a>
             </div>
@@ -226,13 +227,38 @@ function Quote({ f }: { f: any }) {
       </footer>
       <Booking
         open={open}
-        service="group or event grooming"
+        service={f.occasion}
+        settings={f}
         onOpenChange={setOpen}
       />
     </>
   );
 }
-function HomeGallery({work,f}:{work:Work[];f:any}){const [expanded,setExpanded]=useState(false);const edge=useRef<HTMLDivElement>(null);useEffect(()=>{let y=window.scrollY;const show=()=>{const down=window.scrollY>y;y=window.scrollY;if(down&&edge.current&&edge.current.getBoundingClientRect().top<window.innerHeight-40)setExpanded(true)};window.addEventListener('scroll',show,{passive:true});return ()=>window.removeEventListener('scroll',show)},[]);return <><Gallery initialWork={work} embedded expanded={expanded} cmsFields={f}/><div ref={edge} className="lc-gallery-edge"/></>}
+function HomeGallery({ work, f }: { work: Work[]; f: any }) {
+  const [expanded, setExpanded] = useState(false);
+  const edge = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let y = window.scrollY;
+    const show = () => {
+      const down = window.scrollY > y;
+      y = window.scrollY;
+      if (
+        down &&
+        edge.current &&
+        edge.current.getBoundingClientRect().top < window.innerHeight - 40
+      )
+        setExpanded(true);
+    };
+    window.addEventListener('scroll', show, { passive: true });
+    return () => window.removeEventListener('scroll', show);
+  }, []);
+  return (
+    <>
+      <Gallery initialWork={work} embedded expanded={expanded} cmsFields={f} />
+      <div ref={edge} className="lc-gallery-edge" />
+    </>
+  );
+}
 export default function CmsRenderer({
   document: page,
   media,
@@ -244,6 +270,22 @@ export default function CmsRenderer({
   work: Work[];
   commerce: { kit: string | null; email: string | null };
 }) {
+  if (page.id === 'explore')
+    return (
+      <Experience
+        initialWork={work}
+        sections={page.sections}
+        extra={(s) => (
+          <Content
+            section={s}
+            page={page}
+            media={media}
+            work={work}
+            commerce={commerce}
+          />
+        )}
+      />
+    );
   return (
     <main className={classes[page.id] || 'lc-narrow cms-custom-page'}>
       {page.sections
@@ -278,7 +320,12 @@ function Content({
   switch (s.type) {
     case 'home-hero':
       return <HomeShowcase initialWork={work} cmsFields={f} heroOnly />;
-    case 'gallery': return page.id==='home'?<HomeGallery work={work} f={f}/>:<Gallery initialWork={work} cmsFields={f}/>;
+    case 'gallery':
+      return page.id === 'home' ? (
+        <HomeGallery work={work} f={f} />
+      ) : (
+        <Gallery initialWork={work} cmsFields={f} />
+      );
     case 'intro':
       return (
         <>
@@ -465,7 +512,7 @@ function Content({
     case 'event-hero':
       return (
         <>
-          <a className="destination-back" href="/connect">
+          <a className="destination-back" href={f.backHref}>
             {f.back}
           </a>
           <header className="destination-heading">
@@ -579,13 +626,13 @@ function Content({
             <p>{f.subtitle}</p>
             <div className="hub-contact-actions">
               <a href={f.sms}>
-                <MessageCircle /> Text
+                <MessageCircle /> {f.textButton}
               </a>
               <a href={f.phone}>
-                <Phone /> Call
+                <Phone /> {f.callButton}
               </a>
               <a href={f.email}>
-                <Mail /> Email
+                <Mail /> {f.emailButton}
               </a>
             </div>
             <div className="hub-location-details">
@@ -637,7 +684,7 @@ function Content({
                 <Action label={f.button} href={commerce.kit} />
               ) : (
                 <button className="gold-button" disabled>
-                  Coming soon
+                  {f.unavailable}
                 </button>
               )}
             </div>
@@ -656,7 +703,11 @@ function Content({
           <div className="commerce-components">
             {f.items.map((x: any, i: number) => (
               <article key={i}>
-                <Scissors />
+                {x.image.src ? (
+                  <Photo value={x.image} className="kit-component-image" />
+                ) : (
+                  <Scissors />
+                )}
                 <h3>{x.name}</h3>
                 <p>{x.detail}</p>
               </article>

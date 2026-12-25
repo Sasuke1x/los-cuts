@@ -25,6 +25,7 @@ jobs:
         env:
           DATA_DIR: /tmp/los-cuts-build
           SITE_URL: https://www.loscuts.com
+      - run: node --test tests/commerce-config.mjs
       - run: npm install --prefix /tmp/cms-browser-deps @playwright/test
       - run: /tmp/cms-browser-deps/node_modules/.bin/playwright install --with-deps chromium
       - run: node tests/cms-browser.mjs

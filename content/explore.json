@@ -1,0 +1,444 @@
+{
+  "id": "explore",
+  "name": "Explore",
+  "slug": "/explore",
+  "seo": {
+    "title": "LOS CUTS — Mobile & Shop Barber",
+    "description": "Premium grooming. Wherever you are. See services, client reviews and answers to common questions.",
+    "image": {
+      "src": "/og.png",
+      "alt": "Los Cuts"
+    },
+    "noindex": false
+  },
+  "sections": [
+    {
+      "id": "menu",
+      "type": "explore-menu",
+      "label": "Explore menu",
+      "visible": true,
+      "fields": {
+        "logo": {
+          "src": "/media/los-cuts-lockup.svg",
+          "alt": "Los Cuts — Mobile & Shop Barber. Premium grooming. Wherever you are."
+        },
+        "links": [
+          {
+            "title": "Home",
+            "href": "#main"
+          },
+          {
+            "title": "Services",
+            "href": "#services"
+          },
+          {
+            "title": "VIP events",
+            "href": "#events"
+          },
+          {
+            "title": "Gallery",
+            "href": "/gallery"
+          },
+          {
+            "title": "About",
+            "href": "#about"
+          },
+          {
+            "title": "Connect",
+            "href": "/connect"
+          }
+        ],
+        "button": "Book now",
+        "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston"
+      }
+    },
+    {
+      "id": "hero",
+      "type": "explore-hero",
+      "label": "Explore introduction",
+      "visible": true,
+      "fields": {
+        "eyebrow": "LOS CUTS · MOBILE & SHOP BARBER",
+        "heading": "Premium grooming.",
+        "secondLine": "Wherever you are.",
+        "intro": "Clean fades. Sharp lineups. Your cut, your way.",
+        "detail": "Carlos brings the barber chair to you.",
+        "button": "Book your cut",
+        "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston",
+        "galleryLabel": "Explore the work",
+        "galleryHref": "/gallery",
+        "note": "Real clients. Every detail, by Carlos.",
+        "play": "Watch the film",
+        "title": "Premium grooming. Wherever you are.",
+        "caption": "LOS CUTS · Campaign film",
+        "video": "/media/campaign.mp4",
+        "image": {
+          "src": "/media/campaign-frames/120.jpg",
+          "alt": "Campaign film"
+        }
+      }
+    },
+    {
+      "id": "areas",
+      "type": "explore-areas",
+      "label": "Service areas",
+      "visible": true,
+      "fields": {
+        "areas": [
+          {
+            "title": "Winston-Salem"
+          },
+          {
+            "title": "Lewisville"
+          },
+          {
+            "title": "Clemmons"
+          },
+          {
+            "title": "Kernersville"
+          },
+          {
+            "title": "Advance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "services",
+      "type": "explore-services",
+      "label": "Service cards",
+      "visible": true,
+      "fields": {
+        "eyebrow": "THE LOS CUTS STANDARD",
+        "heading": "Good hair.\nGreat detail.",
+        "intro": "Clean fades. Defined waves. Sharp lineups. Real cuts by Carlos, made personal.",
+        "button": "View prices & book",
+        "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston",
+        "signature": "Precision in every cut.",
+        "title": "SELECT YOUR SERVICE",
+        "subtitle": "PHOTOGRAPHED ON REAL CLIENTS",
+        "cards": [
+          {
+            "name": "Mobile haircut",
+            "detail": "Fades, tapers & texture",
+            "image": {
+              "src": "/media/gallery/work-01.webp",
+              "alt": "Taper & beard detail"
+            },
+            "button": "Book now",
+            "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston"
+          },
+          {
+            "name": "Haircut & beard",
+            "detail": "A fresh cut. A clean finish.",
+            "image": {
+              "src": "/media/gallery/work-03.webp",
+              "alt": "Full beard shaping"
+            },
+            "button": "Book now",
+            "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston"
+          },
+          {
+            "name": "VIP grooming",
+            "detail": "Time for the finer details",
+            "image": {
+              "src": "/media/gallery/work-09.webp",
+              "alt": "Burst fade & flowing texture"
+            },
+            "button": "Book now",
+            "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston"
+          },
+          {
+            "name": "Lineup & cleanup",
+            "detail": "Edges with intention",
+            "image": {
+              "src": "/media/gallery/work-15.webp",
+              "alt": "Locs & temple taper"
+            },
+            "button": "Book now",
+            "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston"
+          }
+        ],
+        "galleryLabel": "Explore all haircut styles",
+        "galleryHref": "/gallery",
+        "note": "Choose your service, view current prices, and reserve your time with",
+        "bookingLabel": "Booksy",
+        "travelTitle": "We come to you.",
+        "travel": "Text Carlos your service address before booking a house call to confirm travel and review the mobile-service policy.",
+        "smsLabel": "Text Carlos",
+        "smsHref": "sms:+13367506291"
+      }
+    },
+    {
+      "id": "clients",
+      "type": "explore-clients",
+      "label": "Who we serve",
+      "visible": true,
+      "fields": {
+        "eyebrow": "WHO WE SERVE",
+        "heading": "Grooming that comes to you.",
+        "intro": "The same fresh cut. The convenience of Carlos coming to you.",
+        "cards": [
+          {
+            "image": {
+              "src": "/media/lifestyle-home.jpg",
+              "alt": "A welcoming home at dusk"
+            },
+            "title": "Home & house calls",
+            "body": "Your usual routine. A little more time for you.",
+            "href": "#services"
+          },
+          {
+            "image": {
+              "src": "/media/lifestyle-office.jpg",
+              "alt": "A warm, considered office interior"
+            },
+            "title": "Professionals",
+            "body": "Stay sharp without stepping away from your day.",
+            "href": "#services"
+          },
+          {
+            "image": {
+              "src": "/media/lifestyle-seniors.jpg",
+              "alt": "An older couple together at home"
+            },
+            "title": "Seniors & private care",
+            "body": "Respectful grooming in a familiar environment.",
+            "href": "#services"
+          },
+          {
+            "image": {
+              "src": "/media/lifestyle-family.jpg",
+              "alt": "A father and son spending time at home"
+            },
+            "title": "Children & families",
+            "body": "Patient, personal attention. The comfort of home.",
+            "href": "#services"
+          },
+          {
+            "image": {
+              "src": "/media/private-event-reception.png",
+              "alt": "Candlelight and greenery at a reception"
+            },
+            "title": "VIP events",
+            "body": "Good company. Great grooming. One occasion.",
+            "href": "#events"
+          }
+        ],
+        "note": "For children and clients with additional needs, familiar surroundings and fewer distractions can make a difference. Talk with Carlos about what makes your visit comfortable.",
+        "benefits": [
+          {
+            "title": "No commute"
+          },
+          {
+            "title": "No waiting room"
+          },
+          {
+            "title": "Personal attention"
+          },
+          {
+            "title": "Professional, sanitized setup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "events",
+      "type": "explore-events",
+      "label": "Private occasions",
+      "visible": true,
+      "fields": {
+        "image": {
+          "src": "/media/private-event-reception.png",
+          "alt": "An intimate candlelit reception setting"
+        },
+        "eyebrow": "VIP EVENTS & PRIVATE OCCASIONS",
+        "heading": "Arrive looking\nyour best.",
+        "intro": "Wedding mornings. A special celebration. Your whole group, taken care of.",
+        "button": "Plan your occasion",
+        "cards": [
+          {
+            "name": "Weddings",
+            "detail": "Groom & groomsmen"
+          },
+          {
+            "name": "Corporate events",
+            "detail": "A polished impression"
+          },
+          {
+            "name": "Group & family grooming",
+            "detail": "Everyone. One place."
+          }
+        ],
+        "other": [
+          {
+            "title": "Quinceañeras"
+          },
+          {
+            "title": "Graduations"
+          },
+          {
+            "title": "Private parties"
+          },
+          {
+            "title": "Car & motorcycle events"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reviews",
+      "type": "explore-reviews",
+      "label": "Booksy and Google reviews",
+      "visible": true,
+      "fields": {
+        "eyebrow": "THE PEOPLE IN THE CHAIR",
+        "heading": "A good cut brings you back.",
+        "button": "Read Carlos’s Booksy reviews",
+        "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston",
+        "reviews": [
+          {
+            "title": "CARLOS · BOOKSY CLIENT REVIEW",
+            "quote": "“I always have a great time and he does a wonderful job.”",
+            "credit": "Seth · Adult Fade or Taper",
+            "button": "Read on Booksy",
+            "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston"
+          },
+          {
+            "title": "CARLOS · BOOKSY CLIENT REVIEW",
+            "quote": "“Very reliable and professional.”",
+            "credit": "Chad · Haircut services",
+            "button": "Read on Booksy",
+            "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston"
+          }
+        ],
+        "shopLabel": "OUR HOME BASE · GOOGLE",
+        "shop": "The Shave Cave\nBarber Lounge",
+        "body": "Explore Google feedback for the lounge where Carlos takes shop appointments. These reviews cover the business as a whole.",
+        "shopButton": "Visit the Google listing",
+        "shopHref": "https://share.google/4Y8Pfnym7gqKNdRHe"
+      }
+    },
+    {
+      "id": "about",
+      "type": "explore-about",
+      "label": "Barber and location",
+      "visible": true,
+      "fields": {
+        "image": {
+          "src": "/media/carlos-editorial-portrait.png",
+          "alt": "Campaign portrait of Carlos Ontiveros"
+        },
+        "play": "Watch Carlos at work",
+        "video": "/media/carlos.mp4",
+        "poster": {
+          "src": "/media/carlos.jpg",
+          "alt": "Carlos at work"
+        },
+        "title": "Meet Carlos",
+        "caption": "Carlos at work · @loscuts90",
+        "eyebrow": "MEET YOUR BARBER",
+        "heading": "Carlos Ontiveros",
+        "intro": "Known as Los. A barber with an eye for the details that make a cut yours — the blend, the hairline, the finishing touch.",
+        "body": "From precise clipper work to textured hair and beard shaping, Carlos brings personal care to your chair, wherever that happens to be.",
+        "skill": "MASTER BARBER",
+        "location": "TRIAD LOCAL",
+        "signature": "Bringing the best out of you.",
+        "button": "Connect with Carlos",
+        "href": "/connect",
+        "shopLabel": "CURRENT HOME BASE",
+        "shop": "The Shave Cave\nBarber Lounge",
+        "address": "4680 Brownsboro Rd., Building C\nWinston-Salem, NC 27106",
+        "mapHref": "https://www.google.com/maps/search/?api=1&query=Shave+Cave+Barber+Lounge+4680+Brownsboro+Rd+Winston-Salem+NC",
+        "mapLabel": "Get directions",
+        "note": "Prefer your place?",
+        "mobileLabel": "Explore mobile services",
+        "mobileHref": "/mobile"
+      }
+    },
+    {
+      "id": "faq",
+      "type": "explore-faq",
+      "label": "Frequently asked questions",
+      "visible": true,
+      "fields": {
+        "heading": "A LITTLE MORE TO KNOW",
+        "questions": [
+          {
+            "title": "Where can Carlos come to me?",
+            "body": "Mobile visits serve Winston-Salem, Lewisville, Clemmons, Kernersville, and Advance. Homes, offices, hotels, private care settings, and events are welcome. Text your full address to Carlos to confirm travel and any additional charges before booking."
+          },
+          {
+            "title": "What do I need for a mobile appointment?",
+            "body": "Just a suitable space. Carlos brings a portable barber chair, professional lighting, cordless clippers, tools, and supplies. He can set up inside your home, apartment, or garage, or outside on a porch or in a backyard. No electrical outlet is needed."
+          },
+          {
+            "title": "How do I book and see prices?",
+            "body": "Use any Book Now link to open Carlos’s Booksy page. Choose from the current services and prices, select an available time, and confirm through Booksy. For mobile visits, discuss your service address and review the current mobile-service policy first."
+          },
+          {
+            "title": "Can we arrange a family or group visit?",
+            "body": "Yes. Use the event inquiry to share your location, preferred date, number of guests, and any individual needs. Carlos will discuss the arrangements and provide a quote personally."
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "explore-end",
+      "label": "Explore footer and phone shortcuts",
+      "visible": true,
+      "fields": {
+        "logo": {
+          "src": "/media/los-cuts-lockup.svg",
+          "alt": "Los Cuts — Mobile & Shop Barber. Premium grooming. Wherever you are."
+        },
+        "links": [
+          {
+            "title": "YouTube",
+            "href": "https://www.youtube.com/@loscuts90"
+          },
+          {
+            "title": "Instagram",
+            "href": "https://www.instagram.com/loscuts90/"
+          },
+          {
+            "title": "TikTok",
+            "href": "https://www.tiktok.com/@loscuts90"
+          },
+          {
+            "title": "Call",
+            "href": "tel:+13367506291"
+          },
+          {
+            "title": "Connect & save contact",
+            "href": "/connect"
+          }
+        ],
+        "button": "Book now",
+        "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston",
+        "brand": "LOS CUTS",
+        "signature": "Premium grooming. Wherever you are.",
+        "location": "WINSTON-SALEM & BEYOND",
+        "shortcuts": [
+          {
+            "title": "Book now",
+            "href": "https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston"
+          },
+          {
+            "title": "Gallery",
+            "href": "/gallery"
+          },
+          {
+            "title": "Text",
+            "href": "sms:+13367506291"
+          },
+          {
+            "title": "Connect",
+            "href": "/connect"
+          }
+        ]
+      }
+    }
+  ]
+}

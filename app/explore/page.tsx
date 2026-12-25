@@ -1,4 +1,9 @@
-import Experience from '../experience';
-import {listWork} from '../../db/gallery';
-export const dynamic='force-dynamic';
-export default async function Page(){return <Experience initialWork={await listWork()}/>}
+import PublishedPage from '../cms-page';
+import { pageMetadata } from '../../lib/cms-metadata';
+export const dynamic = 'force-dynamic';
+export function generateMetadata() {
+  return pageMetadata('explore');
+}
+export default function Page() {
+  return <PublishedPage id="explore" />;
+}

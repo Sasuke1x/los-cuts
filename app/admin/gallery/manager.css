@@ -194,3 +194,8 @@
   text-align: center;
 }
 .manager-delete:disabled { opacity: .45; }
+
+.manager-grid > article > .manager-first {text-align:center; min-height:44px; border-block:1px solid #675432; color:var(--gold);font-size:14px}
+.manager-toolbar{margin-top:24px}
+.manager-status:empty{min-height:0}
+.manager-status:not(:empty){position:sticky;top:0;z-index:2;background:#121212;padding:10px}

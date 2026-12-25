@@ -1,6 +1,6 @@
 # Los Cuts — Railway
 
-Next.js website with a password-protected photo manager at `/admin/gallery`.
+Next.js website with a password-protected [page editor](docs/CMS-HANDOFF.md) at `/admin` and a gallery manager at `/admin/gallery`. Production deploys from `capobello-shopify-handoff`.
 
 ## Railway setup
 

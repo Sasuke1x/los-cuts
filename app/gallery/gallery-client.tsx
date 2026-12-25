@@ -68,9 +68,9 @@ export default function Gallery({
     >
       <div className="lc-page-heading">
         <Heading>
-          {f?.heading || (embedded ? 'FEATURED WORK' : 'GALLERY')}
+          {f?.heading ?? (embedded ? 'FEATURED WORK' : 'GALLERY')}
         </Heading>
-        <p>{f?.subtitle || 'REAL CLIENTS. REAL RESULTS.'}</p>
+        <p>{f?.subtitle ?? 'REAL CLIENTS. REAL RESULTS.'}</p>
       </div>
       <Tabs
         value={category}
@@ -94,7 +94,9 @@ export default function Gallery({
           <TabsContent value={c} key={c}>
             {!embedded && (
               <div className="work-category-note">
-                <p>{categoryNotes[c]}</p>
+                <p>
+                  {f?.['category' + categories.indexOf(c)] ?? categoryNotes[c]}
+                </p>
                 <span>{filtered.length} photos</span>
               </div>
             )}
@@ -128,16 +130,16 @@ export default function Gallery({
               </div>
             ) : (
               <div className="work-empty">
-                <h2>More work is on the way.</h2>
+                <h2>{f?.emptyHeading ?? 'More work is on the way.'}</h2>
                 <p>
-                  Carlos is adding examples in this category. Explore All Work
-                  or ask him about the style you have in mind.
+                  {f?.emptyText ??
+                    'Carlos is adding examples in this category. Explore All Work or ask him about the style you have in mind.'}
                 </p>
                 <button
                   className="outline-button"
                   onClick={() => setCategory('All Work')}
                 >
-                  See all work
+                  {f?.emptyButton ?? 'See all work'}
                 </button>
               </div>
             )}
@@ -146,8 +148,8 @@ export default function Gallery({
       </Tabs>
       {!embedded && clips.length > 0 && (
         <section className="client-clips">
-          <p className="kicker">THE DETAILS IN MOTION</p>
-          <h2>{f?.clipsHeading || 'A closer look.'}</h2>
+          <p className="kicker">{f?.clipsIntro ?? 'THE DETAILS IN MOTION'}</p>
+          <h2>{f?.clipsHeading ?? 'A closer look.'}</h2>
           <div>
             {clips.map((c: any) => (
               <article key={c.id}>
@@ -176,11 +178,13 @@ export default function Gallery({
       )}
       {(!embedded || expanded) && (
         <footer className="work-footer">
-          <h2>{f?.footer || 'Your next cut starts here.'}</h2>
-          <a className="gold-button" href={BOOKSY}>
-            {f?.button || 'Book on Booksy'} <ArrowUpRight size={17} />
+          <h2>{f?.footer ?? 'Your next cut starts here.'}</h2>
+          <a className="gold-button" href={f?.bookingHref ?? BOOKSY}>
+            {f?.button ?? 'Book on Booksy'} <ArrowUpRight size={17} />
           </a>
-          <a href="/connect">Connect with Carlos</a>
+          <a href={f?.contactHref ?? '/connect'}>
+            {f?.contactLabel ?? 'Connect with Carlos'}
+          </a>
         </footer>
       )}
       <Dialog
@@ -199,8 +203,9 @@ export default function Gallery({
             <button aria-label="Previous photo" onClick={() => step(-1)}>
               <ChevronLeft />
             </button>
-            <a href={BOOKSY}>
-              Book this kind of cut <ArrowUpRight size={16} />
+            <a href={f?.bookingHref ?? BOOKSY}>
+              {f?.bookPhoto ?? 'Book this kind of cut'}{' '}
+              <ArrowUpRight size={16} />
             </a>
             <button aria-label="Next photo" onClick={() => step(1)}>
               <ChevronRight />

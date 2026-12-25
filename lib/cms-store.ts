@@ -2,6 +2,7 @@ import type { DatabaseSync } from 'node:sqlite';
 import {
   defaultPages,
   validatePage,
+  withEditorDefaults,
   type PageDocument,
 } from '../content/cms.ts';
 export function cmsStore(db: DatabaseSync) {
@@ -19,9 +20,12 @@ export function cmsStore(db: DatabaseSync) {
     const row = db.prepare('SELECT * FROM cms_pages WHERE id=?').get(id);
     if (!row || (published && !row.published)) return null;
     return {
-      document: JSON.parse(
-        String(published ? row.published : row.draft),
-      ) as PageDocument,
+      changed: row.draft !== row.published,
+      document: withEditorDefaults(
+        JSON.parse(
+          String(published ? row.published : row.draft),
+        ) as PageDocument,
+      ),
       version: Number(row.version),
       published: !!row.published,
     };
@@ -75,7 +79,10 @@ export function cmsStore(db: DatabaseSync) {
         .prepare('SELECT document FROM cms_history WHERE id=? AND page=?')
         .get(revision, id);
       if (!row) throw Error('That version is unavailable.');
-      return save(JSON.parse(String(row.document)), version);
+      return save(
+        withEditorDefaults(JSON.parse(String(row.document))),
+        version,
+      );
     },
   };
 }

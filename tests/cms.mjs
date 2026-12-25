@@ -113,3 +113,38 @@ test('new pages start private and invalid routes and section types are rejected'
   );
   db.close();
 });
+
+test('older published pages and revisions gain editable fields without overwriting saved work', () => {
+  const db = new DatabaseSync(':memory:');
+  const store = cmsStore(db);
+  const old = copy(store.get('items').document);
+  old.sections[0].fields.name = 'Existing product name';
+  delete old.sections[0].fields.unavailable;
+  for (const item of old.sections[1].fields.items) delete item.image;
+  const json = JSON.stringify(old);
+  db.prepare('UPDATE cms_pages SET published=?,draft=? WHERE id=?').run(
+    json,
+    json,
+    'items',
+  );
+  const rec = store.get('items');
+  assert.equal(rec.document.sections[0].fields.name, 'Existing product name');
+  assert.equal(rec.document.sections[0].fields.unavailable, 'Coming soon');
+  assert.equal(rec.document.sections[1].fields.items[0].image.src, '');
+  rec.document.sections[0].fields.name = 'New product name';
+  const published = store.save(rec.document, rec.version, true);
+  const restored = store.restore(
+    'items',
+    store.history('items')[0].id,
+    published.version,
+  );
+  assert.equal(
+    restored.document.sections[0].fields.name,
+    'Existing product name',
+  );
+  assert.equal(
+    store.get('items', true).document.sections[0].fields.name,
+    'New product name',
+  );
+  db.close();
+});
