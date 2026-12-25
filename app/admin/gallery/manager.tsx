@@ -116,7 +116,7 @@ export default function Manager() {
       from = next.findIndex((p) => p.id === id),
       to = from + delta;
     if (to < 0 || to >= next.length) return;
-    [next[from], next[to]] = [next[to], next[from]];
+    next.splice(to,0,...next.splice(from,1));
     setBusy(true);
     try {
       const r = await fetch('/api/gallery/manage', {
@@ -145,11 +145,10 @@ export default function Manager() {
       <a href="/admin" className="text-link">
         Edit pages, photos & SEO
       </a>
-      <SiteMediaManager />
-      <div className="manager-toolbar">
+      <p><a className="text-link" href="#website-media-heading">Website photos & video ↓</a></p>
+      <div className="manager-toolbar" id="portfolio">
         <p>
-          Add photos, choose one or more categories, select favorites for the
-          homepage, and use Move up or Move down to change photo order.
+          Gallery changes go live when you save. Choose a photo to edit its title, categories and slideshow settings.
         </p>
         <button className="gold-button" onClick={() => edit(null)}>
           Upload a photo
@@ -172,6 +171,7 @@ export default function Manager() {
                 </em>
               </span>
             </button>
+            <button className="manager-first" onClick={()=>move(item.id,-index)} disabled={busy||index===0}>Move to first</button>
             <div className="manager-order">
               <button
                 disabled={busy || index === 0}
@@ -199,6 +199,7 @@ export default function Manager() {
           </article>
         ))}
       </div>
+      <SiteMediaManager />
       <footer>
         <form action="/auth/signout" method="post">
           <button>Sign out</button>

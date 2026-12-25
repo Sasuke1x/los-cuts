@@ -91,7 +91,7 @@ export default function HomeShowcase({
         </div>
         <div className="lc-hero-copy">
           <p className="lc-eyebrow" style={{whiteSpace:"pre-line"}}>
-            {f?.eyebrow || 'PREMIUM GROOMING. WHEREVER YOU ARE.'}
+            {f?.eyebrow ?? 'PREMIUM GROOMING. WHEREVER YOU ARE.'}
           </p>
           <h1>
             {f ? (
@@ -107,11 +107,11 @@ export default function HomeShowcase({
             )}
           </h1>
           <p className="lc-location" style={{whiteSpace:"pre-line"}}>
-            {f?.location || 'SHOP · MOBILE BARBER · WINSTON-SALEM & BEYOND.'}
+            {f?.location ?? 'SHOP · MOBILE BARBER · WINSTON-SALEM & BEYOND.'}
           </p>
-          <a className="gold-button" href={f?.href || BOOKSY}>
+          {(!f || (f.href && f.button)) && <a className="gold-button" href={f?.href ?? BOOKSY}>
             {f?.button || 'BOOK YOUR CUT'} <ArrowRight size={18} />
-          </a>
+          </a>}
           <div className="lc-service-shortcuts">
             {(f?f.shortcuts.map((x:any,i:number)=>({...x,label:x.title,icon:[MapPin,Armchair,Users][i%3]})):[{icon:MapPin,label:'SHOP',detail:'Winston-Salem, NC',href:'/services'},{icon:Armchair,label:'MOBILE',detail:'I come to you',href:'/mobile'},{icon:Users,label:'EVENTS',detail:'Weddings, groups & more',href:'/events'}]).map((x:any,i:number)=><a key={i} href={x.href}><x.icon/><strong>{x.label}</strong><small>{x.detail}</small></a>)}
           </div>

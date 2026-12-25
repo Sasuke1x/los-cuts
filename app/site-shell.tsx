@@ -11,7 +11,11 @@ import {
 import { BOOKSY } from './booking';
 export function Wordmark({ settings }: { settings?: any } = {}) {
   return (
-    <a className="lc-wordmark" href="/" aria-label="Los Cuts home">
+    <a
+      className="lc-wordmark"
+      href="/"
+      aria-label={settings?.logo.alt || settings?.brand || 'Los Cuts home'}
+    >
       <span className="lc-monogram">
         <img
           src={settings?.logo.src || '/media/los-cuts-monogram.svg'}
@@ -35,7 +39,23 @@ export default function SiteShell({
   settings?: any;
 }) {
   const path = usePathname();
-  if (path.startsWith('/admin') || path === '/explore') return children;
+  if (path === '/admin' || path.startsWith('/admin/') || path === '/explore')
+    return children;
+  return (
+    <WebsiteFrame settings={settings} path={path}>
+      {children}
+    </WebsiteFrame>
+  );
+}
+export function WebsiteFrame({
+  children,
+  settings,
+  path,
+}: {
+  children: React.ReactNode;
+  settings?: any;
+  path: string;
+}) {
   const fallbackLinks = [
     ['Home', '/'],
     ['Services', '/services'],
@@ -61,59 +81,74 @@ export default function SiteShell({
       : fallbackLinks;
   return (
     <div className="lc-site">
-      <header className="lc-header">
-        <Wordmark settings={nav} />
-        <nav className="lc-desktop-nav" aria-label="Main navigation">
-          {links.map(([label, href]) => (
-            <a
-              key={href}
-              href={href}
-              aria-current={path === href ? 'page' : undefined}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-        <Sheet>
-          <SheetTrigger className="lc-menu" aria-label="Open navigation">
-            <Menu />
-          </SheetTrigger>
-          <SheetContent className="lc-menu-panel">
-            <SheetTitle className="sr-only">Los Cuts navigation</SheetTitle>
-            <a className="lc-menu-logo" href="/" aria-label="Los Cuts home">
-              <img
-                src="/media/los-cuts-lockup.svg"
-                width={1075}
-                height={855}
-                alt="Los Cuts — Mobile & Shop Barber"
-              />
-            </a>
-            <SheetDescription className="sr-only">
-              Choose a page or book your cut.
-            </SheetDescription>
-            <nav>
-              {links.map(([label, href]) => (
-                <a
-                  key={href}
-                  href={href}
-                  aria-current={path === href ? 'page' : undefined}
-                >
-                  {label}
-                  <ArrowUpRight size={18} />
-                </a>
-              ))}
-            </nav>
-            <a className="gold-button" href={nav?.href || BOOKSY}>
-              {nav?.button || 'Book your cut'} <ArrowUpRight size={18} />
-            </a>
-          </SheetContent>
-        </Sheet>
-      </header>
+      {(!settings || nav) && (
+        <header className="lc-header">
+          <Wordmark settings={nav} />
+          <nav className="lc-desktop-nav" aria-label="Main navigation">
+            {links.map(([label, href]) => (
+              <a
+                key={label + href}
+                href={href}
+                aria-current={path === href ? 'page' : undefined}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+          <Sheet>
+            <SheetTrigger className="lc-menu" aria-label="Open navigation">
+              <Menu />
+            </SheetTrigger>
+            <SheetContent className="lc-menu-panel">
+              <SheetTitle className="sr-only">Los Cuts navigation</SheetTitle>
+              <a
+                className="lc-menu-logo"
+                href="/"
+                aria-label={
+                  nav?.logo.alt || nav?.brand || 'Los Cuts home'
+                }
+              >
+                <img
+                  src={
+                    nav?.logo.src &&
+                    nav.logo.src !== '/media/los-cuts-monogram.svg'
+                      ? nav.logo.src
+                      : '/media/los-cuts-lockup.svg'
+                  }
+                  width={1075}
+                  height={855}
+                  alt={nav?.logo.alt || nav?.brand || 'Los Cuts'}
+                />
+              </a>
+              <SheetDescription className="sr-only">
+                Choose a page or book your cut.
+              </SheetDescription>
+              <nav>
+                {links.map(([label, href]) => (
+                  <a
+                    key={label + href}
+                    href={href}
+                    aria-current={path === href ? 'page' : undefined}
+                  >
+                    {label}
+                    <ArrowUpRight size={18} />
+                  </a>
+                ))}
+              </nav>
+              <a className="gold-button" href={nav?.href || BOOKSY}>
+                {nav?.button || 'Book your cut'} <ArrowUpRight size={18} />
+              </a>
+            </SheetContent>
+          </Sheet>
+        </header>
+      )}
       {children}
-      <footer className="lc-footer">
-        <p>{footer?.heading}</p>
-        <span>{footer?.subtitle}</span>
-      </footer>
+      {footer && (
+        <footer className="lc-footer">
+          <p>{footer?.heading}</p>
+          <span>{footer?.subtitle}</span>
+        </footer>
+      )}
     </div>
   );
 }

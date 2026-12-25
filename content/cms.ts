@@ -1,3 +1,5 @@
+import { categories, categoryNotes } from './gallery-types.ts';
+import explore from './explore.json' with { type: 'json' };
 import defaults from './cms-defaults.json' with { type: 'json' };
 
 export type ImageValue = { src: string; alt: string };
@@ -27,6 +29,187 @@ export const sectionTypes: Record<
   string,
   { label: string; fields: Record<string, Field> }
 > = {
+  'explore-menu': {
+    label: 'Explore menu',
+    fields: {
+      logo: image('Logo'),
+      links: list('Links', {
+        title: text('Title'),
+        href: url('Destination'),
+      }),
+      button: text('Button'),
+      href: url('Destination'),
+    },
+  },
+  'explore-hero': {
+    label: 'Explore introduction',
+    fields: {
+      eyebrow: text('Introduction'),
+      heading: long('Heading'),
+      secondLine: text('Second line'),
+      intro: long('Opening text'),
+      detail: long('Description'),
+      button: text('Button'),
+      href: url('Destination'),
+      galleryLabel: text('Gallery label'),
+      galleryHref: url('Gallery destination'),
+      note: long('Note'),
+      play: text('Play button'),
+      title: text('Title'),
+      caption: long('Caption'),
+      video: { label: 'Video URL', type: 'video' },
+      image: image('Photo'),
+    },
+  },
+  'explore-areas': {
+    label: 'Service areas',
+    fields: {
+      areas: list('Locations', {
+        title: text('Title'),
+      }),
+    },
+  },
+  'explore-services': {
+    label: 'Service cards',
+    fields: {
+      eyebrow: text('Introduction'),
+      heading: long('Heading'),
+      intro: long('Opening text'),
+      button: text('Button'),
+      href: url('Destination'),
+      signature: text('Signature'),
+      title: text('Title'),
+      subtitle: text('Subtitle'),
+      cards: list('Cards', {
+        name: text('Name'),
+        detail: long('Description'),
+        image: image('Photo'),
+        button: text('Button'),
+        href: url('Destination'),
+      }),
+      galleryLabel: text('Gallery label'),
+      galleryHref: url('Gallery destination'),
+      note: long('Note'),
+      bookingLabel: text('Booking label'),
+      travelTitle: text('Travel title'),
+      travel: long('Travel details'),
+      smsLabel: text('Text link label'),
+      smsHref: url('Text message destination'),
+    },
+  },
+  'explore-clients': {
+    label: 'Who we serve',
+    fields: {
+      eyebrow: text('Introduction'),
+      heading: long('Heading'),
+      intro: long('Opening text'),
+      cards: list('Cards', {
+        image: image('Photo'),
+        title: text('Title'),
+        body: long('Text'),
+        href: url('Destination'),
+      }),
+      note: long('Note'),
+      benefits: list('Benefits', {
+        title: text('Title'),
+      }),
+    },
+  },
+  'explore-events': {
+    label: 'Private occasions',
+    fields: {
+      image: image('Photo'),
+      eyebrow: text('Introduction'),
+      heading: long('Heading'),
+      intro: long('Opening text'),
+      button: text('Button'),
+      cards: list('Cards', {
+        name: text('Name'),
+        detail: long('Description'),
+      }),
+      other: list('Other occasions', {
+        title: text('Title'),
+      }),
+    },
+  },
+  'explore-reviews': {
+    label: 'Booksy and Google reviews',
+    fields: {
+      eyebrow: text('Introduction'),
+      heading: long('Heading'),
+      button: text('Button'),
+      href: url('Destination'),
+      reviews: list('Client reviews', {
+        title: text('Title'),
+        quote: long('Review text'),
+        credit: text('Client and service'),
+        button: text('Button'),
+        href: url('Destination'),
+      }),
+      shopLabel: text('Shop label'),
+      shop: long('Shop'),
+      body: long('Text'),
+      shopButton: text('Shop button'),
+      shopHref: url('Shop destination'),
+    },
+  },
+  'explore-about': {
+    label: 'Barber and location',
+    fields: {
+      image: image('Photo'),
+      play: text('Play button'),
+      video: { label: 'Video URL', type: 'video' },
+      poster: image('Video cover'),
+      title: text('Title'),
+      caption: long('Caption'),
+      eyebrow: text('Introduction'),
+      heading: long('Heading'),
+      intro: long('Opening text'),
+      body: long('Text'),
+      skill: text('Specialty'),
+      location: text('Location'),
+      signature: text('Signature'),
+      button: text('Button'),
+      href: url('Destination'),
+      shopLabel: text('Shop label'),
+      shop: long('Shop'),
+      address: long('Address'),
+      mapHref: url('Map destination'),
+      mapLabel: text('Map label'),
+      note: long('Note'),
+      mobileLabel: text('Mobile label'),
+      mobileHref: url('Mobile destination'),
+    },
+  },
+  'explore-faq': {
+    label: 'Frequently asked questions',
+    fields: {
+      heading: long('Heading'),
+      questions: list('Questions and answers', {
+        title: text('Title'),
+        body: long('Text'),
+      }),
+    },
+  },
+  'explore-end': {
+    label: 'Explore footer and phone shortcuts',
+    fields: {
+      logo: image('Logo'),
+      links: list('Links', {
+        title: text('Title'),
+        href: url('Destination'),
+      }),
+      button: text('Button'),
+      href: url('Destination'),
+      brand: text('Brand'),
+      signature: text('Signature'),
+      location: text('Location'),
+      shortcuts: list('Phone shortcuts', {
+        title: text('Title'),
+        href: url('Destination'),
+      }),
+    },
+  },
   'home-hero': {
     label: 'Homepage introduction',
     fields: {
@@ -45,6 +228,17 @@ export const sectionTypes: Record<
       ...heading,
       footer: text('Closing heading'),
       button: text('Booking button'),
+      bookingHref: url('Booking destination'),
+      bookPhoto: text('Booking button on enlarged photos'),
+      contactLabel: text('Contact link text'),
+      contactHref: url('Contact destination'),
+      clipsIntro: text('Video introduction'),
+      ...Object.fromEntries(
+        categories.map((c, i) => ['category' + i, long(c + ' description')]),
+      ),
+      emptyHeading: text('Empty category heading'),
+      emptyText: long('Empty category text'),
+      emptyButton: text('Show all button'),
       clipsHeading: text('Video heading'),
       clips: list('Videos', {
         title: text('Title'),
@@ -136,6 +330,7 @@ export const sectionTypes: Record<
     label: 'Event introduction',
     fields: {
       back: text('Back link text'),
+      backHref: url('Back link destination'),
       eyebrow: text('Introduction'),
       ...heading,
       image: image('Photo (leave empty to use website events photo)'),
@@ -157,6 +352,11 @@ export const sectionTypes: Record<
     fields: {
       ...heading,
       button: text('Inquiry button'),
+      occasion: text('Inquiry type'),
+      formTitle: text('Inquiry form heading'),
+      formIntro: long('Inquiry form introduction'),
+      reviewTitle: text('Review heading'),
+      reviewIntro: long('Review instructions'),
       phone: url('Phone link'),
       phoneLabel: text('Phone number'),
       footer: text('Footer link text'),
@@ -209,6 +409,9 @@ export const sectionTypes: Record<
     fields: {
       ...heading,
       phone: url('Call destination'),
+      textButton: text('Text button'),
+      callButton: text('Call button'),
+      emailButton: text('Email button'),
       phoneLabel: text('Phone number'),
       sms: url('Text destination'),
       email: url('Email destination'),
@@ -238,6 +441,7 @@ export const sectionTypes: Record<
       shipping: long('Shipping note'),
       button: text('Shop button'),
       image: image('Product photo'),
+      unavailable: text('Button when checkout is off'),
       caption: long('Photo caption'),
     },
   },
@@ -247,6 +451,7 @@ export const sectionTypes: Record<
       eyebrow: text('Introduction'),
       heading: text('Heading'),
       items: list('Contents', {
+        image: image('Item photo (optional)'),
         name: text('Name'),
         detail: long('Description'),
       }),
@@ -278,6 +483,7 @@ export const sectionTypes: Record<
       featuredLabel: text('Featured label'),
       featuredNote: long('Featured model / color note'),
       featuredButton: text('Featured button'),
+      productButton: text('Other product buttons'),
       products: list('Products', {
         name: text('Name'),
         color: text('Color / model'),
@@ -340,7 +546,61 @@ export type PageDocument = {
   };
   sections: Section[];
 };
-export const defaultPages = defaults as PageDocument[];
+// Extend stored drafts and history on read. Existing values, including intentional
+// empty strings, always win. No database rewrite or reseeding is necessary.
+const additions: Record<string, Fields> = {
+  contact: { textButton: 'Text', callButton: 'Call', emailButton: 'Email' },
+  gallery: {
+    bookingHref:
+      'https://booksy.com/en-us/465807_los-the-shave-cave-barber-lounge_barber-shop_108476_winston',
+    bookPhoto: 'Book this kind of cut',
+    contactLabel: 'Connect with Carlos',
+    contactHref: '/connect',
+    clipsIntro: 'THE DETAILS IN MOTION',
+    ...Object.fromEntries(
+      categories.map((c, i) => ['category' + i, categoryNotes[c]]),
+    ),
+    emptyHeading: 'More work is on the way.',
+    emptyText:
+      'Carlos is adding examples in this category. Explore All Work or ask him about the style you have in mind.',
+    emptyButton: 'See all work',
+  },
+  'event-hero': { backHref: '/connect' },
+  quote: {
+    occasion: 'group or event grooming',
+    formTitle: 'Let’s make it personal.',
+    formIntro:
+      'Tell Carlos a little about your event. He’ll confirm availability and a personal quote.',
+    reviewTitle: 'Your occasion, in good hands.',
+    reviewIntro: 'Review your message, then send it to Carlos by text.',
+  },
+  tools: { productButton: 'View on Amazon (paid link)' },
+  kit: { unavailable: 'Coming soon' },
+};
+export function withEditorDefaults(page: PageDocument): PageDocument {
+  return {
+    ...page,
+    sections: page.sections.map((s) =>
+      s.type === 'lineup'
+        ? {
+            ...s,
+            fields: {
+              ...s.fields,
+              items: (s.fields.items as Fields[]).map((item) => ({
+                image: { src: '', alt: '' },
+                ...item,
+              })),
+            },
+          }
+        : additions[s.type]
+          ? { ...s, fields: { ...additions[s.type], ...s.fields } }
+          : s,
+    ),
+  };
+}
+export const defaultPages = ([...defaults, explore] as PageDocument[]).map(
+  withEditorDefaults,
+);
 export const addableTypes = ['text', 'image', 'image-grid', 'link-list'];
 export const reservedSlugs = new Set([
   'admin',
@@ -422,7 +682,9 @@ function validateFields(
     if (field.type === 'list') {
       if (!Array.isArray(v) || v.length > 60)
         throw Error(`${label}: use up to 60 items.`);
-      v.forEach((item) => validateFields(item, field.fields!, label));
+      v.forEach((item, i) =>
+        validateFields(item, field.fields!, label + ' #' + (i + 1)),
+      );
     } else if (field.type === 'image') {
       if (!object(v) || Object.keys(v).sort().join(',') !== 'alt,src')
         throw Error(`Choose a photo for ${label}.`);
@@ -444,7 +706,9 @@ function validateFields(
         (field.type === 'url' || field.type === 'video') &&
         !safeUrl(v, field.type === 'video')
       )
-        throw Error(`Use a valid destination for ${label}.`);
+        throw Error(
+          `Check ${label}. Use https:// for websites or / for a page on this site.`,
+        );
     }
   }
 }
